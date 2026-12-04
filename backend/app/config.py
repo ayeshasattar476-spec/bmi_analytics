@@ -1,5 +1,6 @@
 """Application configuration and default configurable profile thresholds."""
 
+import os
 from pathlib import Path
 from typing import Annotated
 from pydantic import field_validator
@@ -13,6 +14,12 @@ _BUNDLED_CSV = BASE_DIR / "data" / "ObesityDataSet_raw_and_data_sinthetic.csv"
 _ROOT_CSV = PROJECT_ROOT / "data" / "ObesityDataSet_raw_and_data_sinthetic.csv"
 DEFAULT_CSV_PATH = _BUNDLED_CSV if _BUNDLED_CSV.exists() else _ROOT_CSV
 
+_DEFAULT_DB_PATH = (
+    "/tmp/lifestyle_analytics.db"
+    if os.environ.get("VERCEL")
+    else (BASE_DIR / "lifestyle_analytics.db").as_posix()
+)
+
 
 class Settings(BaseSettings):
     """Runtime settings supporting SQLite by default and MySQL/PostgreSQL via DATABASE_URL."""
@@ -21,7 +28,7 @@ class Settings(BaseSettings):
 
     app_name: str = "Lifestyle & BMI Analytics API"
     app_version: str = "1.0.0"
-    database_url: str = f"sqlite:///{(BASE_DIR / 'lifestyle_analytics.db').as_posix()}"
+    database_url: str = f"sqlite:///{_DEFAULT_DB_PATH}"
     default_dataset_path: str = str(DEFAULT_CSV_PATH)
 
     # Supports comma-separated string or JSON list via CORS_ORIGINS env var
