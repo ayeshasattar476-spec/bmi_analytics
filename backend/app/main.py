@@ -1,8 +1,12 @@
 """FastAPI application entrypoint and REST API routes for Lifestyle & BMI Analytics."""
 
+import os
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
+
+os.environ.setdefault("FASTAPI_DISABLE_TELEMETRY", "1")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
