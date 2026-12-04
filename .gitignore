@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & Environment Files (keep example templates)
+.env
+.env.*
+!.env.example
+!frontend/.env.production.example
+*.pem
+*.key
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# OS / Scratch / Redundant Raw Archive
+.DS_Store
+Thumbs.db
+dataset_raw/
+*.zip
