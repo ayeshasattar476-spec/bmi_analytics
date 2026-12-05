@@ -21,11 +21,9 @@ DATA/
 │   │   ├── models.py              # ORM models (DatasetImport, ObesityRecord)
 │   │   ├── schemas.py             # Pydantic validation & response schemas
 │   │   ├── main.py                # FastAPI app, startup CSV auto-loader, REST API endpoints
-│   │   └── services/
-│   │       ├── bmi.py             # BMI formula, WHO adult screening classes, under-20 guidance
-│   │       ├── profiler.py        # Configurable rule-based descriptive lifestyle profiler
-│   │       ├── csv_loader.py      # CSV validation, schema/type detector, DB ingestion
-│   │       └── analytics.py       # Pure statistical calculations over persisted dataset rows
+│   │   └── services/              # all classes - see "Backend Object-Oriented Design"
+│   │       ├── base.py, bmi.py, profiler.py, categories.py, profile_tally.py
+│   │       └── csv_loader.py, upload_validator.py, analytics.py
 │   └── tests/
 │       └── test_api.py            # Pytest suite covering BMI, CSV errors, profiling & analytics
 └── frontend/
@@ -129,37 +127,52 @@ All ORM models in `backend/app/models.py` use explicit column lengths and standa
 
 ---
 
-## Cloud Deployment (Public Hosting)
+## Deploying to Vercel (frontend + backend in ONE project)
 
-Production configuration files are included so the backend and frontend can be deployed cleanly:
+The repo root is configured so a single Vercel project serves both parts:
+the React build from `frontend/` and the FastAPI backend as a Python serverless function (`api/index.py`).
+Because both live on the same domain, no CORS setup and no `VITE_API_BASE_URL` are needed.
 
-- **Backend**: [backend/Dockerfile](backend/Dockerfile), [backend/Procfile](backend/Procfile), [render.yaml](render.yaml), and bundled CSV at `backend/data/ObesityDataSet_raw_and_data_sinthetic.csv`.
-- **Frontend**: [frontend/vercel.json](frontend/vercel.json), [frontend/netlify.toml](frontend/netlify.toml), and [frontend/.env.production.example](frontend/.env.production.example).
-
-### Step A — Deploy Backend (Render)
 1. Push this repository to GitHub.
-2. Sign in to [Render](https://render.com) and create a **New Web Service** (or **Blueprint** using `render.yaml`) connected to the GitHub repo:
-   - **Root Directory**: `backend`
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path**: `/api/health`
-   - **Environment Variables**:
-     - `DATABASE_URL`: `sqlite:///./lifestyle_analytics.db` (or a managed MySQL/PostgreSQL URL)
-     - `CORS_ORIGINS`: initially `http://localhost:5173` (update with your Vercel/Netlify URL once deployed)
-3. Verify `https://<your-backend>.onrender.com/api/health` returns `"dataset_loaded": true, "record_count": 2111`.
+2. In [Vercel](https://vercel.com) choose **Add New -> Project** and import the repo.
+3. Leave **Root Directory** empty (the repository root) and **Framework Preset** as `Other`.
+   Everything else is read from `vercel.json`. Click **Deploy**.
+4. Open `https://<your-app>.vercel.app/api/health` - it should return `"dataset_loaded": true, "record_count": 2111`.
 
-### Step B — Deploy Frontend (Vercel or Netlify)
-1. Sign in to [Vercel](https://vercel.com) or [Netlify](https://app.netlify.com) and import the GitHub repo:
-   - **Root Directory**: `frontend`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-   - **Environment Variable**:
-     - `VITE_API_BASE_URL=https://<your-backend>.onrender.com/api`
-2. Copy the deployed frontend URL (e.g. `https://<your-app>.vercel.app`) and add it to the backend `CORS_ORIGINS` environment variable on Render (comma-separated, no trailing slash), then redeploy the backend.
+How it works: `requirements.txt` (root) is installed for the function, `backend/data/*.csv` is bundled with it,
+and the SQLite database is created in `/tmp` and filled from the bundled CSV on every cold start.
 
-### Updating the Website in the Future
-1. Commit and push changes to your GitHub `main` branch (`git add . && git commit -m "..." && git push`).
-2. Both Render and Vercel/Netlify automatically rebuild and deploy on push.
+**Serverless limits to know about**
+- `/tmp` is temporary and not shared between function instances: an uploaded CSV can disappear after a while
+  and the official UCI dataset is reloaded automatically.
+- Uploads are limited to 4 MB (Vercel rejects request bodies above ~4.5 MB).
+- For permanent storage set `DATABASE_URL` to a hosted MySQL/PostgreSQL database in the Vercel project settings.
+
+Updating later: `git add . && git commit -m "..." && git push` - Vercel redeploys automatically.
+
+---
+
+## Backend Object-Oriented Design
+
+| Class | File | Role |
+| --- | --- | --- |
+| `LifestyleAnalyticsApp` | `app/main.py` | Builds the FastAPI app; every route is a method |
+| `DatasetBootstrapper` | `app/main.py` | Creates tables and loads the UCI CSV when the database is empty |
+| `DatabaseManager` | `app/database.py` | Owns the engine and hands out sessions |
+| `DatasetImport`, `ObesityRecord` | `app/models.py` | ORM entities (with helper properties) |
+| `BaseService` (abstract) | `app/services/base.py` | Parent of all database-backed services |
+| `BaseCalculator` (abstract) -> `BMICalculator` | `app/services/bmi.py` | BMI formula and classification |
+| `LifestyleObserver` (abstract) -> `PhysicalActivityObserver`, `DietaryObserver`, `ScreenTimeObserver` | `app/services/profiler.py` | Polymorphic observations |
+| `LifestyleProfiler` | `app/services/profiler.py` | Rule-based Higher / Mixed / Lower profile classifier |
+| `ObesityCategory`, `CategoryRegistry` | `app/services/categories.py` | Category value object and ordered registry |
+| `ProfileTally` | `app/services/profile_tally.py` | Counts records per profile |
+| `CsvRowParser`, `SchemaInspector`, `CsvDatasetLoader` | `app/services/csv_loader.py` | CSV validation and import |
+| `UploadValidator` | `app/services/upload_validator.py` | Upload file name / size checks |
+| `Statistics`, `DatasetRepository`, `AnalyticsEngine` | `app/services/analytics.py` | Statistics and analytics |
+
+OOP concepts used: encapsulation (private attributes + properties), inheritance (`BaseService`, `BaseCalculator`,
+`LifestyleObserver`), abstraction (abstract base classes), polymorphism (the three observers), composition
+(`AnalyticsEngine` has a `DatasetRepository`; `LifestyleProfiler` has observers) and dependency injection (sessions).
 
 ---
 

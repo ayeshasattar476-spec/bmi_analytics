@@ -30,6 +30,9 @@ class DatasetImport(Base):
         cascade="all, delete-orphan",
     )
 
+    def __repr__(self) -> str:
+        return f"<DatasetImport id={self.id} file={self.filename!r} rows={self.row_count}>"
+
 
 class ObesityRecord(Base):
     """Individual record from the UCI Obesity & Lifestyle dataset."""
@@ -69,3 +72,17 @@ class ObesityRecord(Base):
     nobeyesdad: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
 
     dataset_import: Mapped["DatasetImport"] = relationship("DatasetImport", back_populates="records")
+
+    # ---- behaviour (methods) ------------------------------------------------
+    @property
+    def eats_high_calorie_food(self) -> bool:
+        """True when the record reports frequent high-caloric food consumption."""
+        return self.favc.strip().lower() == "yes"
+
+    @property
+    def snacks_frequently(self) -> bool:
+        """True when snacking between meals is 'Frequently' or 'Always'."""
+        return self.caec in {"Frequently", "Always"}
+
+    def __repr__(self) -> str:
+        return f"<ObesityRecord id={self.id} category={self.nobeyesdad} bmi={self.bmi}>"

@@ -1,6 +1,8 @@
-"""Rule-based descriptive lifestyle profile classifier and behavioral observer."""
+"""Rule-based descriptive lifestyle profiler and behavioural observers (object-oriented)."""
 
+from abc import ABC, abstractmethod
 from typing import Optional
+
 from app.config import settings
 from app.schemas import (
     LifestyleAnalysisRequest,
@@ -17,176 +19,212 @@ NON_DIAGNOSTIC_DISCLAIMER = (
 )
 
 
-def default_thresholds() -> ProfileThresholds:
-    """Return the default configurable thresholds from application settings."""
-    return ProfileThresholds(
-        higher_activity_min_faf=settings.higher_activity_min_faf,
-        higher_activity_max_tue=settings.higher_activity_max_tue,
-        higher_activity_min_fcvc=settings.higher_activity_min_fcvc,
-        lower_activity_max_faf=settings.lower_activity_max_faf,
-        lower_activity_min_tue=settings.lower_activity_min_tue,
-        lower_activity_include_favc=settings.lower_activity_include_favc,
-    )
+# --------------------------------------------------------------------------- observers
+class LifestyleObserver(ABC):
+    """Abstract observer: turns the questionnaire answers into one observation for one domain.
 
-
-def classify_lifestyle_profile(
-    faf: float,
-    tue: float,
-    fcvc: float,
-    favc: str,
-    thresholds: Optional[ProfileThresholds] = None,
-) -> tuple[str, str]:
-    """Classify a single record or questionnaire submission into one of three descriptive profiles.
-
-    Rule logic (configurable via ProfileThresholds):
-    1. Higher-activity profile:
-       FAF >= higher_activity_min_faf AND TUE <= higher_activity_max_tue AND FCVC >= higher_activity_min_fcvc
-    2. Lower-activity profile:
-       FAF <= lower_activity_max_faf AND (TUE >= lower_activity_min_tue OR (lower_activity_include_favc and FAVC == 'yes'))
-    3. Mixed profile:
-       All intermediate or contrasting combinations that do not meet either extreme rule.
+    Each concrete subclass overrides ``observe`` (polymorphism).
     """
-    t = thresholds or default_thresholds()
-    favc_norm = str(favc).strip().lower()
 
-    if (
-        faf >= t.higher_activity_min_faf
-        and tue <= t.higher_activity_max_tue
-        and fcvc >= t.higher_activity_min_fcvc
-    ):
+    domain: str = ""
+
+    @abstractmethod
+    def observe(self, payload: LifestyleAnalysisRequest) -> LifestyleObservation:
+        """Return the observation for this observer's domain."""
+
+    def _build(self, level: str, summary: str) -> LifestyleObservation:
+        return LifestyleObservation(domain=self.domain, level=level, summary=summary)
+
+
+class PhysicalActivityObserver(LifestyleObserver):
+    """Observes physical activity frequency (FAF, scale 0-3)."""
+
+    domain = "Physical Activity (FAF)"
+
+    def observe(self, payload: LifestyleAnalysisRequest) -> LifestyleObservation:
+        faf = payload.faf
+        if faf >= 2.0:
+            level = "Frequent"
+            summary = (
+                f"Reported physical activity frequency (FAF = {faf:.1f}/3.0) indicates regular weekly movement "
+                "(roughly 2 to 5 days per week)."
+            )
+        elif faf >= 1.0:
+            level = "Moderate"
+            summary = (
+                f"Reported physical activity frequency (FAF = {faf:.1f}/3.0) indicates intermittent weekly "
+                "exercise (roughly 1 to 2 days per week)."
+            )
+        else:
+            level = "Low"
+            summary = (
+                f"Reported physical activity frequency (FAF = {faf:.1f}/3.0) reflects minimal structured "
+                "weekly physical activity."
+            )
+        return self._build(level, summary)
+
+
+class DietaryObserver(LifestyleObserver):
+    """Observes dietary and hydration habits (FAVC, FCVC, CAEC, CH2O, NCP)."""
+
+    domain = "Dietary & Hydration Habits (FAVC, FCVC, CAEC, CH2O, NCP)"
+
+    def observe(self, payload: LifestyleAnalysisRequest) -> LifestyleObservation:
+        notes = []
+        if payload.favc == "yes":
+            notes.append("frequent high-caloric food consumption (FAVC = yes)")
+        else:
+            notes.append("limited high-caloric food consumption (FAVC = no)")
+
+        if payload.fcvc >= 2.5:
+            notes.append(f"consistent vegetable intake (FCVC = {payload.fcvc:.1f}/3.0)")
+        elif payload.fcvc >= 1.75:
+            notes.append(f"moderate vegetable intake (FCVC = {payload.fcvc:.1f}/3.0)")
+        else:
+            notes.append(f"infrequent vegetable intake (FCVC = {payload.fcvc:.1f}/3.0)")
+
+        notes.append(f"snacking between meals reported as '{payload.caec}'")
+        notes.append(f"water intake indicator CH2O = {payload.ch2o:.1f}/3.0")
+        notes.append(f"{payload.ncp:.1f} main meals per day (NCP)")
+
+        if payload.favc == "no" and payload.fcvc >= 2.0 and payload.ch2o >= 2.0:
+            level = "Nutrient-Balanced Pattern"
+        elif payload.favc == "yes" and (payload.fcvc < 2.0 or payload.caec in ("Frequently", "Always")):
+            level = "Calorie-Dense / Frequent Snacking Pattern"
+        else:
+            level = "Mixed Dietary Pattern"
+
+        return self._build(level, "Dietary responses show " + ", ".join(notes) + ".")
+
+
+class ScreenTimeObserver(LifestyleObserver):
+    """Observes technology / screen time usage (TUE, scale 0-2)."""
+
+    domain = "Technology & Screen Time (TUE)"
+
+    def observe(self, payload: LifestyleAnalysisRequest) -> LifestyleObservation:
+        tue = payload.tue
+        if tue <= 0.5:
+            level = "Low Screen Exposure"
+            summary = (
+                f"Technology usage indicator (TUE = {tue:.1f}/2.0) reflects lower daily recreational/device "
+                "screen exposure (approximately 0–2 hours)."
+            )
+        elif tue <= 1.25:
+            level = "Moderate Screen Exposure"
+            summary = (
+                f"Technology usage indicator (TUE = {tue:.1f}/2.0) reflects moderate daily device usage "
+                "(approximately 3–5 hours)."
+            )
+        else:
+            level = "High Screen Exposure"
+            summary = (
+                f"Technology usage indicator (TUE = {tue:.1f}/2.0) reflects extended daily device usage "
+                "(above 5 hours)."
+            )
+        return self._build(level, summary)
+
+
+# --------------------------------------------------------------------------- profiler
+class LifestyleProfiler:
+    """Classifies records / questionnaires into three descriptive lifestyle profiles.
+
+    Rules (configurable through ``ProfileThresholds``):
+      1. Higher-activity: FAF >= min_faf AND TUE <= max_tue AND FCVC >= min_fcvc
+      2. Lower-activity:  FAF <= max_faf AND (TUE >= min_tue OR (include_favc AND FAVC == 'yes'))
+      3. Mixed:           everything else
+    """
+
+    HIGHER = "Higher-activity profile"
+    MIXED = "Mixed profile"
+    LOWER = "Lower-activity profile"
+    PROFILE_ORDER = [HIGHER, MIXED, LOWER]
+
+    def __init__(self, thresholds: Optional[ProfileThresholds] = None) -> None:
+        self._thresholds = thresholds or self.default_thresholds()
+        self._observers: list[LifestyleObserver] = [
+            PhysicalActivityObserver(),
+            DietaryObserver(),
+            ScreenTimeObserver(),
+        ]
+
+    @property
+    def thresholds(self) -> ProfileThresholds:
+        return self._thresholds
+
+    @staticmethod
+    def default_thresholds() -> ProfileThresholds:
+        """Default thresholds taken from the application settings."""
+        return ProfileThresholds(
+            higher_activity_min_faf=settings.higher_activity_min_faf,
+            higher_activity_max_tue=settings.higher_activity_max_tue,
+            higher_activity_min_fcvc=settings.higher_activity_min_fcvc,
+            lower_activity_max_faf=settings.lower_activity_max_faf,
+            lower_activity_min_tue=settings.lower_activity_min_tue,
+            lower_activity_include_favc=settings.lower_activity_include_favc,
+        )
+
+    def classify(self, faf: float, tue: float, fcvc: float, favc: str) -> tuple[str, str]:
+        """Return (profile, rationale) for a single set of indicator values."""
+        t = self._thresholds
+        favc_norm = str(favc).strip().lower()
+
+        if faf >= t.higher_activity_min_faf and tue <= t.higher_activity_max_tue and fcvc >= t.higher_activity_min_fcvc:
+            rationale = (
+                f"Physical activity frequency (FAF = {faf:.2f}) meets or exceeds {t.higher_activity_min_faf:.2f}, "
+                f"screen time indicator (TUE = {tue:.2f}) is at or below {t.higher_activity_max_tue:.2f}, "
+                f"and vegetable frequency (FCVC = {fcvc:.2f}) meets or exceeds {t.higher_activity_min_fcvc:.2f}."
+            )
+            return self.HIGHER, rationale
+
+        sedentary_trigger = tue >= t.lower_activity_min_tue or (
+            t.lower_activity_include_favc and favc_norm == "yes"
+        )
+        if faf <= t.lower_activity_max_faf and sedentary_trigger:
+            trigger_parts = []
+            if tue >= t.lower_activity_min_tue:
+                trigger_parts.append(f"TUE ({tue:.2f}) >= {t.lower_activity_min_tue:.2f}")
+            if t.lower_activity_include_favc and favc_norm == "yes":
+                trigger_parts.append("frequent high-calorie food intake (FAVC = yes)")
+            rationale = (
+                f"Physical activity frequency (FAF = {faf:.2f}) is at or below {t.lower_activity_max_faf:.2f}, "
+                f"combined with {' and '.join(trigger_parts)}."
+            )
+            return self.LOWER, rationale
+
         rationale = (
-            f"Physical activity frequency (FAF = {faf:.2f}) meets or exceeds {t.higher_activity_min_faf:.2f}, "
-            f"screen time indicator (TUE = {tue:.2f}) is at or below {t.higher_activity_max_tue:.2f}, "
-            f"and vegetable frequency (FCVC = {fcvc:.2f}) meets or exceeds {t.higher_activity_min_fcvc:.2f}."
+            f"Combined indicators (FAF = {faf:.2f}, TUE = {tue:.2f}, FCVC = {fcvc:.2f}, FAVC = {favc_norm}) "
+            "reflect a combination of active and sedentary/caloric habits that falls between the Higher-activity "
+            "and Lower-activity threshold rules."
         )
-        return "Higher-activity profile", rationale
+        return self.MIXED, rationale
 
-    sedentary_trigger = tue >= t.lower_activity_min_tue or (
-        t.lower_activity_include_favc and favc_norm == "yes"
-    )
-    if faf <= t.lower_activity_max_faf and sedentary_trigger:
-        trigger_parts = []
-        if tue >= t.lower_activity_min_tue:
-            trigger_parts.append(f"TUE ({tue:.2f}) >= {t.lower_activity_min_tue:.2f}")
-        if t.lower_activity_include_favc and favc_norm == "yes":
-            trigger_parts.append("frequent high-calorie food intake (FAVC = yes)")
-        rationale = (
-            f"Physical activity frequency (FAF = {faf:.2f}) is at or below {t.lower_activity_max_faf:.2f}, "
-            f"combined with {' and '.join(trigger_parts)}."
-        )
-        return "Lower-activity profile", rationale
+    def classify_record(self, record) -> str:
+        """Return only the profile name for an ``ObesityRecord`` (or any object with faf/tue/fcvc/favc)."""
+        profile, _ = self.classify(record.faf, record.tue, record.fcvc, record.favc)
+        return profile
 
-    rationale = (
-        f"Combined indicators (FAF = {faf:.2f}, TUE = {tue:.2f}, FCVC = {fcvc:.2f}, FAVC = {favc_norm}) "
-        "reflect a combination of active and sedentary/caloric habits that falls between the Higher-activity "
-        "and Lower-activity threshold rules."
-    )
-    return "Mixed profile", rationale
+    def analyze(self, payload: LifestyleAnalysisRequest) -> LifestyleAnalysisResponse:
+        """Build the full descriptive response for a questionnaire submission."""
+        # A submission may carry its own thresholds; otherwise use this profiler's thresholds.
+        active = LifestyleProfiler(payload.thresholds) if payload.thresholds else self
+        profile, rationale = active.classify(payload.faf, payload.tue, payload.fcvc, payload.favc)
 
+        activity, diet, screen = (observer.observe(payload) for observer in self._observers)
 
-def analyze_lifestyle_submission(payload: LifestyleAnalysisRequest) -> LifestyleAnalysisResponse:
-    """Generate structured descriptive observations and profile output for questionnaire input."""
-    t = payload.thresholds or default_thresholds()
-    profile, rationale = classify_lifestyle_profile(
-        faf=payload.faf,
-        tue=payload.tue,
-        fcvc=payload.fcvc,
-        favc=payload.favc,
-        thresholds=t,
-    )
-
-    # Physical activity observation (FAF: 0-3)
-    if payload.faf >= 2.0:
-        pa_level = "Frequent"
-        pa_summary = (
-            f"Reported physical activity frequency (FAF = {payload.faf:.1f}/3.0) indicates regular weekly movement "
-            "(roughly 2 to 5 days per week)."
-        )
-    elif payload.faf >= 1.0:
-        pa_level = "Moderate"
-        pa_summary = (
-            f"Reported physical activity frequency (FAF = {payload.faf:.1f}/3.0) indicates intermittent weekly "
-            "exercise (roughly 1 to 2 days per week)."
-        )
-    else:
-        pa_level = "Low"
-        pa_summary = (
-            f"Reported physical activity frequency (FAF = {payload.faf:.1f}/3.0) reflects minimal structured "
-            "weekly physical activity."
+        summary = (
+            f"Based on the 7 UCI lifestyle dimensions, this submission aligns with a '{profile}'. "
+            f"Activity is classified as {activity.level.lower()}, dietary habits reflect a {diet.level.lower()}, "
+            f"and screen time falls in the {screen.level.lower()} band."
         )
 
-    # Dietary habit observation (FAVC, FCVC, CAEC, CH2O, NCP)
-    diet_notes = []
-    if payload.favc == "yes":
-        diet_notes.append("frequent high-caloric food consumption (FAVC = yes)")
-    else:
-        diet_notes.append("limited high-caloric food consumption (FAVC = no)")
-
-    if payload.fcvc >= 2.5:
-        diet_notes.append(f"consistent vegetable intake (FCVC = {payload.fcvc:.1f}/3.0)")
-    elif payload.fcvc >= 1.75:
-        diet_notes.append(f"moderate vegetable intake (FCVC = {payload.fcvc:.1f}/3.0)")
-    else:
-        diet_notes.append(f"infrequent vegetable intake (FCVC = {payload.fcvc:.1f}/3.0)")
-
-    diet_notes.append(f"snacking between meals reported as '{payload.caec}'")
-    diet_notes.append(f"water intake indicator CH2O = {payload.ch2o:.1f}/3.0")
-    diet_notes.append(f"{payload.ncp:.1f} main meals per day (NCP)")
-
-    if payload.favc == "no" and payload.fcvc >= 2.0 and payload.ch2o >= 2.0:
-        diet_level = "Nutrient-Balanced Pattern"
-    elif payload.favc == "yes" and (payload.fcvc < 2.0 or payload.caec in ("Frequently", "Always")):
-        diet_level = "Calorie-Dense / Frequent Snacking Pattern"
-    else:
-        diet_level = "Mixed Dietary Pattern"
-
-    diet_summary = "Dietary responses show " + ", ".join(diet_notes) + "."
-
-    # Screen-time observation (TUE: 0-2)
-    if payload.tue <= 0.5:
-        st_level = "Low Screen Exposure"
-        st_summary = (
-            f"Technology usage indicator (TUE = {payload.tue:.1f}/2.0) reflects lower daily recreational/device "
-            "screen exposure (approximately 0–2 hours)."
+        return LifestyleAnalysisResponse(
+            profile=profile,
+            profile_rationale=rationale,
+            lifestyle_summary=summary,
+            physical_activity_observations=activity,
+            dietary_habit_observations=diet,
+            screen_time_observations=screen,
+            thresholds_used=active.thresholds,
+            non_diagnostic_disclaimer=NON_DIAGNOSTIC_DISCLAIMER,
         )
-    elif payload.tue <= 1.25:
-        st_level = "Moderate Screen Exposure"
-        st_summary = (
-            f"Technology usage indicator (TUE = {payload.tue:.1f}/2.0) reflects moderate daily device usage "
-            "(approximately 3–5 hours)."
-        )
-    else:
-        st_level = "High Screen Exposure"
-        st_summary = (
-            f"Technology usage indicator (TUE = {payload.tue:.1f}/2.0) reflects extended daily device usage "
-            "(above 5 hours)."
-        )
-
-    lifestyle_summary = (
-        f"Based on the 7 UCI lifestyle dimensions, this submission aligns with a '{profile}'. "
-        f"Activity is classified as {pa_level.lower()}, dietary habits reflect a {diet_level.lower()}, "
-        f"and screen time falls in the {st_level.lower()} band."
-    )
-
-    return LifestyleAnalysisResponse(
-        profile=profile,
-        profile_rationale=rationale,
-        lifestyle_summary=lifestyle_summary,
-        physical_activity_observations=LifestyleObservation(
-            domain="Physical Activity (FAF)",
-            level=pa_level,
-            summary=pa_summary,
-        ),
-        dietary_habit_observations=LifestyleObservation(
-            domain="Dietary & Hydration Habits (FAVC, FCVC, CAEC, CH2O, NCP)",
-            level=diet_level,
-            summary=diet_summary,
-        ),
-        screen_time_observations=LifestyleObservation(
-            domain="Technology & Screen Time (TUE)",
-            level=st_level,
-            summary=st_summary,
-        ),
-        thresholds_used=t,
-        non_diagnostic_disclaimer=NON_DIAGNOSTIC_DISCLAIMER,
-    )

@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{_DEFAULT_DB_PATH}"
     default_dataset_path: str = str(DEFAULT_CSV_PATH)
 
+    # Vercel serverless functions reject request bodies above ~4.5 MB, so keep uploads below that.
+    max_upload_mb: int = 4
+
     # Supports comma-separated string or JSON list via CORS_ORIGINS env var
     cors_origins: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",

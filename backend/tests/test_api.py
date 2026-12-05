@@ -204,3 +204,86 @@ def test_settings_cors_and_bundled_csv():
         "https://lifestyle-analytics.vercel.app",
         "https://preview.netlify.app",
     ]
+
+
+# ----------------------------------------------------------------- unit tests for the classes
+def test_bmi_calculator_class():
+    from app.services.bmi import BaseCalculator, BMICalculator
+
+    calc = BMICalculator()
+    assert isinstance(calc, BaseCalculator)
+    assert BMICalculator.compute_bmi(175, 70) == 22.86
+    assert BMICalculator.classify_adult(18.4)[0] == "Underweight"
+    assert BMICalculator.classify_adult(40.0)[0] == "Obesity Class III"
+    assert BMICalculator.marker_percent(100) == 100.0
+    assert calc.calculate(170, 60, age=15).is_pediatric_or_adolescent is True
+
+
+def test_lifestyle_profiler_and_observers():
+    from app.schemas import LifestyleAnalysisRequest
+    from app.services.profiler import (
+        DietaryObserver,
+        LifestyleObserver,
+        LifestyleProfiler,
+        PhysicalActivityObserver,
+        ScreenTimeObserver,
+    )
+
+    profiler = LifestyleProfiler()
+    assert profiler.classify(2.0, 0.5, 3.0, "no")[0] == LifestyleProfiler.HIGHER
+    assert profiler.classify(0.0, 1.5, 1.5, "yes")[0] == LifestyleProfiler.LOWER
+    assert profiler.classify(1.2, 1.0, 2.0, "yes")[0] == LifestyleProfiler.MIXED
+
+    payload = LifestyleAnalysisRequest(
+        faf=2.5, favc="no", fcvc=3.0, tue=0.5, caec="Sometimes", ch2o=2.5, ncp=3.0
+    )
+    for observer_cls in (PhysicalActivityObserver, DietaryObserver, ScreenTimeObserver):
+        observer = observer_cls()
+        assert isinstance(observer, LifestyleObserver)  # polymorphism through a common base class
+        assert observer.observe(payload).domain == observer.domain
+
+
+def test_category_registry_and_profile_tally():
+    from app.services.categories import CATEGORIES
+    from app.services.profile_tally import ProfileTally
+    from app.services.profiler import LifestyleProfiler
+
+    assert len(CATEGORIES) == 7
+    assert CATEGORIES.get("Obesity_Type_I").display_name == "Obesity Class I"
+    assert CATEGORIES.available_in({"Normal_Weight", "Insufficient_Weight"}) == [
+        "Insufficient_Weight",
+        "Normal_Weight",
+    ]
+
+    class Row:
+        def __init__(self, faf, tue, fcvc, favc):
+            self.faf, self.tue, self.fcvc, self.favc = faf, tue, fcvc, favc
+
+    tally = ProfileTally([Row(2, 0.5, 3, "no"), Row(0, 1.5, 1, "yes")], LifestyleProfiler())
+    assert tally.total == 2
+    assert tally.count(LifestyleProfiler.HIGHER) == 1
+    assert tally.percent(LifestyleProfiler.LOWER) == 50.0
+
+
+def test_upload_validator_and_statistics():
+    from fastapi import HTTPException
+
+    from app.services.analytics import Statistics
+    from app.services.upload_validator import UploadValidator
+
+    validator = UploadValidator(max_mb=1)
+    validator.validate_filename("data.CSV")
+    with pytest.raises(HTTPException):
+        validator.validate_filename("data.txt")
+    with pytest.raises(HTTPException):
+        validator.validate_size(b"x" * (1024 * 1024 + 1))
+
+    assert Statistics.mean([1, 2, 3]) == 2
+    assert Statistics.std_dev([2, 2, 2]) == 0.0
+    assert Statistics.percent(1, 4) == 25.0
+
+
+def test_clear_dataset_keeps_empty_state(client):
+    client.post("/api/dataset/load-official")
+    assert client.delete("/api/dataset/clear").json()["loaded"] is False
+    assert client.get("/api/dataset/status").json()["loaded"] is False
