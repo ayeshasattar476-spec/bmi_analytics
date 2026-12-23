@@ -1,5 +1,8 @@
-backend/
-Dockerfile
-render.yaml
-run.bat
-.git/
+frontend/node_modules
+frontend/dist
+backend/tests
+backend/.venv
+backend/**/__pycache__
+*.db
+.venv
+.env

@@ -1,0 +1,6 @@
+# Production dependencies installed by Vercel for the Python serverless function.
+fastapi==0.115.6
+sqlalchemy>=2.0.35
+pydantic>=2.9.0
+pydantic-settings>=2.7.0
+python-multipart>=0.0.12
