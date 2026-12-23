@@ -14,7 +14,16 @@ const isLocalhost =
   window.location.hostname === "localhost" ||
   window.location.hostname === "127.0.0.1";
 
-const API_BASE_URL = window.BEYOND_BMI_API_URL || (isLocalhost ? "http://localhost:8080" : PRODUCTION_API_URL);
+const urlParamApi = new URLSearchParams(window.location.search).get("api");
+if (urlParamApi) {
+  localStorage.setItem("beyond_bmi_api_url", urlParamApi.replace(/\/+$/, ""));
+}
+const savedApiUrl = localStorage.getItem("beyond_bmi_api_url") || "";
+
+const API_BASE_URL =
+  window.BEYOND_BMI_API_URL ||
+  savedApiUrl ||
+  (isLocalhost ? "http://localhost:8080" : PRODUCTION_API_URL);
 
 const $ = (id) => document.getElementById(id);
 
