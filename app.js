@@ -1,7 +1,8 @@
 /**
  * Beyond BMI — Frontend Controller
  *
- * All health calculations are performed by the C++ OOP Backend (/api/calculate).
+ * All health calculations (BMI, Body Fat, Lean Mass, BMR, TDEE, Ratios)
+ * are performed by the C++ OOP Backend via REST API (/api/calculate).
  */
 
 const PRODUCTION_API_URL = "";
@@ -14,66 +15,68 @@ const API_BASE_URL =
   window.BEYOND_BMI_API_URL || (isLocalhost ? "http://localhost:8080" : PRODUCTION_API_URL);
 
 const $ = (id) => document.getElementById(id);
-let sex = "f";
 
+let selectedSex = "f";
+
+// Mobile navigation toggle
+$("navToggle").addEventListener("click", () => {
+  const isOpen = $("navLinks").classList.toggle("open");
+  $("navToggle").setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll("#navLinks a").forEach((link) => {
+  link.addEventListener("click", () => {
+    $("navLinks").classList.remove("open");
+    $("navToggle").setAttribute("aria-expanded", "false");
+  });
+});
+
+// Gender toggle
 $("sex").addEventListener("click", (e) => {
-  if (!e.target.dataset.v) return;
-  sex = e.target.dataset.v;
-  [...$("sex").children].forEach((b) => b.classList.toggle("on", b === e.target));
-  calculate();
+  const btn = e.target.closest("button[data-v]");
+  if (!btn) return;
+  selectedSex = btn.dataset.v;
+  [...$("sex").children].forEach((b) => b.classList.toggle("on", b === btn));
+  submitToCppBackend();
+});
+
+// Asian cut-off toggle
+$("asian").addEventListener("change", () => {
+  submitToCppBackend();
+});
+
+// Form submit
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitToCppBackend();
 });
 
 async function checkBackendHealth() {
-  const pill = $("backendStatus");
+  const statusEl = $("backendStatus");
   if (!API_BASE_URL && !isLocalhost) {
-    pill.textContent = "C++ API URL not set";
-    pill.classList.add("offline");
+    statusEl.textContent = "Backend URL not configured";
+    statusEl.classList.add("offline");
     return false;
   }
+
   try {
     const res = await fetch(`${API_BASE_URL}/api/health`);
     if (res.ok) {
-      pill.textContent = "C++ OOP Backend Online";
-      pill.classList.remove("offline");
+      statusEl.textContent = "C++ OOP Backend Online";
+      statusEl.classList.remove("offline");
       return true;
     }
   } catch (_) {}
-  pill.textContent = "C++ Backend Offline";
-  pill.classList.add("offline");
+
+  statusEl.textContent = "C++ Backend Offline";
+  statusEl.classList.add("offline");
   return false;
 }
 
-function renderResults(data) {
-  $("err").textContent = "";
-  const bmi = Number(data.bmi);
-
-  $("bmi").textContent = bmi.toFixed(1);
-  $("cat").textContent = data.bmiCategory;
-  $("arc").style.strokeDashoffset =
-    100 - Math.min(100, Math.max(3, ((bmi - 15) / 25) * 100));
-  $("range").textContent = data.healthyWeightRange;
-
-  $("whtr").textContent = Number(data.waistToHeightRatio).toFixed(2);
-  $("whtrN").textContent = data.waistToHeightCategory;
-
-  $("whr").textContent = Number(data.waistToHipRatio).toFixed(2);
-  $("whrN").textContent = data.waistToHipCategory;
-
-  $("fat").textContent = data.bodyFatValid
-    ? `${Number(data.bodyFatPercentage).toFixed(1)}%`
-    : "n/a";
-  $("lean").textContent = data.bodyFatValid
-    ? `${Number(data.leanBodyMass).toFixed(1)} kg`
-    : "n/a";
-
-  $("bmr").textContent = data.bmr;
-  $("tdee").textContent = data.tdee;
-}
-
-async function calculate() {
-  const payload = {
+function getFormPayload() {
+  return {
     age: Number($("age").value),
-    gender: sex,
+    gender: selectedSex,
     height: Number($("height").value),
     weight: Number($("weight").value),
     waist: Number($("waist").value),
@@ -82,44 +85,116 @@ async function calculate() {
     activityLevel: Number($("act").value),
     useAsianCutoffs: $("asian").checked
   };
+}
 
-  const btn = $("submitBtn");
-  btn.disabled = true;
+function getBmiDescription(category) {
+  switch (category) {
+    case "Underweight":
+      return "Your result falls below the standard healthy BMI range.";
+    case "Healthy range":
+      return "Your result falls within the healthy BMI range.";
+    case "Overweight":
+      return "Your result falls in the overweight BMI range.";
+    case "Obesity range":
+      return "Your result falls in the obesity BMI range.";
+    default:
+      return "General screening estimate.";
+  }
+}
+
+function renderResults(data) {
+  $("err").textContent = "";
+
+  $("bmi").textContent = Number(data.bmi).toFixed(1);
+  $("bmiDesc").textContent = `Your BMI is ${Number(data.bmi).toFixed(1)}.`;
+
+  $("cat").textContent = data.bmiCategory;
+  $("catDesc").textContent = getBmiDescription(data.bmiCategory);
+
+  $("range").textContent = data.healthyWeightRange;
+
+  $("whtr").textContent = Number(data.waistToHeightRatio).toFixed(2);
+  $("whtrN").textContent = data.waistToHeightCategory;
+
+  $("whr").textContent = Number(data.waistToHipRatio).toFixed(2);
+  $("whrN").textContent = data.waistToHipCategory;
+
+  if (data.bodyFatValid) {
+    const fatPct = Number(data.bodyFatPercentage);
+    const leanPct = Math.max(0, 100 - fatPct);
+    $("fat").textContent = `${fatPct.toFixed(1)}%`;
+    $("lean").textContent = `${Number(data.leanBodyMass).toFixed(1)} kg`;
+
+    $("compLeanBar").style.width = `${leanPct.toFixed(1)}%`;
+    $("compFatBar").style.width = `${fatPct.toFixed(1)}%`;
+    $("compLeanPct").textContent = `${leanPct.toFixed(1)}%`;
+    $("compFatPct").textContent = `${fatPct.toFixed(1)}%`;
+  } else {
+    $("fat").textContent = "n/a";
+    $("lean").textContent = "n/a";
+    $("compLeanPct").textContent = "n/a";
+    $("compFatPct").textContent = "n/a";
+  }
+
+  $("bmr").textContent = `${data.bmr} kcal`;
+  $("tdee").textContent = `${data.tdee} kcal`;
+
+  $("cutoffNote").textContent = data.usedAsianCutoffs
+    ? "Asian BMI cut-offs (23 / 27.5)"
+    : "Standard WHO cut-offs (25 / 30)";
+
+  $("tickOver").textContent = data.usedAsianCutoffs ? "23" : "25";
+  $("tickObese").textContent = data.usedAsianCutoffs ? "27.5" : "30";
+
+  const clampedPct = Math.min(98, Math.max(2, ((Number(data.bmi) - 15) / 25) * 100));
+  $("bmiMarker").style.left = `${clampedPct}%`;
+
+  const bmrVal = Number(data.bmr);
+  const tdeeVal = Number(data.tdee);
+  const bmrPct = tdeeVal > 0 ? Math.min(100, Math.round((bmrVal / tdeeVal) * 100)) : 70;
+  $("bmrBar").style.width = `${bmrPct}%`;
+  $("tdeeBar").style.width = "100%";
+  $("bmrBarVal").textContent = `${bmrVal} kcal`;
+  $("tdeeBarVal").textContent = `${tdeeVal} kcal`;
+}
+
+async function submitToCppBackend() {
+  const errEl = $("err");
+  const submitBtn = $("submitBtn");
+  const payload = getFormPayload();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Calculating via C++...";
 
   try {
-    const res = await fetch(`${API_BASE_URL}/api/calculate`, {
+    const response = await fetch(`${API_BASE_URL}/api/calculate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
 
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      $("err").textContent =
-        data.error || "Please check your measurements (adults only, in cm and kg).";
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      errEl.textContent = data.error || "Please check your measurements (adults only, in cm and kg).";
       return;
     }
 
     $("backendStatus").textContent = "C++ OOP Backend Online";
     $("backendStatus").classList.remove("offline");
     renderResults(data);
-  } catch (_) {
+  } catch (error) {
     $("backendStatus").textContent = "C++ Backend Offline";
     $("backendStatus").classList.add("offline");
-    $("err").textContent =
+    errEl.textContent =
       "Could not reach the C++ backend server. Start the C++ server (port 8080) and try again.";
   } finally {
-    btn.disabled = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "View my reflection";
   }
 }
 
-$("form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  calculate();
-});
-$("asian").addEventListener("change", calculate);
-
 window.addEventListener("DOMContentLoaded", async () => {
   await checkBackendHealth();
-  await calculate();
+  await submitToCppBackend();
 });
