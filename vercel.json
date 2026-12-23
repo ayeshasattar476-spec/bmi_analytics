@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": ".",
   "rewrites": [
-    { "source": "/((?!styles\\.css|app\\.js|api/).*)", "destination": "/index.html" }
+    { "source": "/((?!styles\\.css|app\\.js).*)", "destination": "/index.html" }
   ]
 }
