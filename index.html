@@ -1,365 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beyond BMI — Understand Your Body Better.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond BMI — Understand Your Body Better.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar" id="home">
-    <div class="wrap nav-wrap">
-      <a href="#home" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 21a9 9 0 1 0-9-9c0 4.97 4.03 9 9 9z"/>
-            <path d="M8.5 12.5l2.5 2.5 4.5-5"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <strong>Beyond BMI</strong>
-          <small>Understand Your Body Better.</small>
-        </span>
-      </a>
+<div class="stars" aria-hidden="true"><i style="left:11%;top:7%;animation-delay:-0.0s"></i><i style="left:48%;top:60%;animation-delay:-0.8s"></i><i style="left:85%;top:20%;animation-delay:-1.6s"></i><i style="left:25%;top:73%;animation-delay:-2.4s"></i><i style="left:62%;top:33%;animation-delay:-3.2s"></i><i style="left:2%;top:86%;animation-delay:-0.0s"></i><i style="left:39%;top:46%;animation-delay:-0.8s"></i><i style="left:76%;top:6%;animation-delay:-1.6s"></i><i style="left:16%;top:59%;animation-delay:-2.4s"></i><i style="left:53%;top:19%;animation-delay:-3.2s"></i><i style="left:90%;top:72%;animation-delay:-0.0s"></i><i style="left:30%;top:32%;animation-delay:-0.8s"></i><i style="left:67%;top:85%;animation-delay:-1.6s"></i><i style="left:7%;top:45%;animation-delay:-2.4s"></i><i style="left:44%;top:5%;animation-delay:-3.2s"></i><i style="left:81%;top:58%;animation-delay:-0.0s"></i><i style="left:21%;top:18%;animation-delay:-0.8s"></i><i style="left:58%;top:71%;animation-delay:-1.6s"></i><i style="left:95%;top:31%;animation-delay:-2.4s"></i><i style="left:35%;top:84%;animation-delay:-3.2s"></i><i style="left:72%;top:44%;animation-delay:-0.0s"></i><i style="left:12%;top:4%;animation-delay:-0.8s"></i></div>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#analyse">Body Calculator</a>
-        <a href="#results">My Results</a>
-        <a href="#insights">Research Insights</a>
-        <a href="#about">About Us</a>
-      </nav>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#home">Beyond <i>BMI</i></a>
+    <div class="nav-links">
+      <a class="link" href="#home">Home</a>
+      <a class="link" href="#analyse">Your reflection</a>
+      <a class="link" href="#results">My Results</a>
+      <a class="link" href="#insights">Research Insights</a>
+      <a class="link" href="#learn">Our belief</a>
+      <a class="link" href="#about">About Us</a>
     </div>
+  </nav>
+
+  <header id="home">
+    <svg class="forest" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M17 285L20 223L23 285Z" fill="#602650"/><path d="M20 206Q19 220 16 225Q20 218 25 226Q21 220 20 206Z" fill="#a35491" opacity="0.75"/><path d="M20 215Q18 229 15 241Q20 227 23 235Q22 229 20 215Z" fill="#a35491" opacity="0.75"/><path d="M20 224Q17 238 11 245Q20 236 28 243Q23 238 20 224Z" fill="#a35491" opacity="0.75"/><path d="M20 233Q16 247 10 259Q20 245 32 256Q24 247 20 233Z" fill="#a35491" opacity="0.75"/><path d="M20 241Q15 255 3 265Q20 253 30 262Q25 255 20 241Z" fill="#a35491" opacity="0.75"/><path d="M20 250Q14 264 4 270Q20 262 35 274Q26 264 20 250Z" fill="#a35491" opacity="0.75"/><path d="M20 259Q13 273 2 283Q20 271 40 279Q27 273 20 259Z" fill="#a35491" opacity="0.75"/><path d="M91 285L94 195L97 285Z" fill="#602650"/><path d="M94 175Q93 189 89 195Q94 187 98 199Q95 189 94 175Z" fill="#a35491" opacity="0.75"/><path d="M94 183Q92 197 90 206Q94 195 99 208Q96 197 94 183Z" fill="#a35491" opacity="0.75"/><path d="M94 191Q91 205 86 218Q94 203 100 212Q97 205 94 191Z" fill="#a35491" opacity="0.75"/><path d="M94 200Q90 214 82 225Q94 212 100 221Q98 214 94 200Z" fill="#a35491" opacity="0.75"/><path d="M94 208Q89 222 82 229Q94 220 106 232Q99 222 94 208Z" fill="#a35491" opacity="0.75"/><path d="M94 216Q88 230 76 239Q94 228 106 238Q100 230 94 216Z" fill="#a35491" opacity="0.75"/><path d="M94 224Q87 238 80 246Q94 236 115 244Q101 238 94 224Z" fill="#a35491" opacity="0.75"/><path d="M94 232Q86 246 75 258Q94 244 116 254Q102 246 94 232Z" fill="#a35491" opacity="0.75"/><path d="M94 240Q85 254 71 263Q94 252 118 260Q103 254 94 240Z" fill="#a35491" opacity="0.75"/><path d="M94 249Q84 263 66 270Q94 261 120 268Q104 263 94 249Z" fill="#a35491" opacity="0.75"/><path d="M94 257Q83 271 69 278Q94 269 122 281Q105 271 94 257Z" fill="#a35491" opacity="0.75"/><path d="M141 285L144 215L147 285Z" fill="#602650"/><path d="M144 197Q143 211 143 223Q144 209 145 224Q145 211 144 197Z" fill="#a35491" opacity="0.75"/><path d="M144 206Q142 220 138 230Q144 218 149 227Q146 220 144 206Z" fill="#a35491" opacity="0.75"/><path d="M144 215Q141 229 134 239Q144 227 151 241Q147 229 144 215Z" fill="#a35491" opacity="0.75"/><path d="M144 223Q140 237 133 244Q144 235 154 245Q148 237 144 223Z" fill="#a35491" opacity="0.75"/><path d="M144 232Q139 246 128 255Q144 244 158 257Q149 246 144 232Z" fill="#a35491" opacity="0.75"/><path d="M144 241Q138 255 132 265Q144 253 159 262Q150 255 144 241Z" fill="#a35491" opacity="0.75"/><path d="M144 250Q137 264 122 270Q144 262 164 269Q151 264 144 250Z" fill="#a35491" opacity="0.75"/><path d="M144 258Q136 272 126 279Q144 270 163 279Q152 272 144 258Z" fill="#a35491" opacity="0.75"/><path d="M205 285L208 210L211 285Z" fill="#602650"/><path d="M208 192Q207 206 206 214Q208 204 207 218Q209 206 208 192Z" fill="#a35491" opacity="0.75"/><path d="M208 200Q206 214 207 225Q208 212 215 223Q210 214 208 200Z" fill="#a35491" opacity="0.75"/><path d="M208 209Q205 223 203 235Q208 221 217 232Q211 223 208 209Z" fill="#a35491" opacity="0.75"/><path d="M208 217Q204 231 197 239Q208 229 218 239Q212 231 208 217Z" fill="#a35491" opacity="0.75"/><path d="M208 225Q203 239 193 252Q208 237 220 245Q213 239 208 225Z" fill="#a35491" opacity="0.75"/><path d="M208 234Q202 248 194 253Q208 246 223 257Q214 248 208 234Z" fill="#a35491" opacity="0.75"/><path d="M208 242Q201 256 194 266Q208 254 222 262Q215 256 208 242Z" fill="#a35491" opacity="0.75"/><path d="M208 250Q200 264 187 274Q208 262 232 274Q216 264 208 250Z" fill="#a35491" opacity="0.75"/><path d="M208 258Q199 272 185 278Q208 270 230 285Q217 272 208 258Z" fill="#a35491" opacity="0.75"/><path d="M259 285L262 204L265 285Z" fill="#602650"/><path d="M262 185Q261 199 258 205Q262 197 266 210Q263 199 262 185Z" fill="#a35491" opacity="0.75"/><path d="M262 193Q260 207 257 218Q262 205 267 214Q264 207 262 193Z" fill="#a35491" opacity="0.75"/><path d="M262 201Q259 215 258 223Q262 213 271 228Q265 215 262 201Z" fill="#a35491" opacity="0.75"/><path d="M262 209Q258 223 254 231Q262 221 273 229Q266 223 262 209Z" fill="#a35491" opacity="0.75"/><path d="M262 217Q257 231 253 241Q262 229 277 239Q267 231 262 217Z" fill="#a35491" opacity="0.75"/><path d="M262 226Q256 240 245 249Q262 238 277 250Q268 240 262 226Z" fill="#a35491" opacity="0.75"/><path d="M262 234Q255 248 246 259Q262 246 281 254Q269 248 262 234Z" fill="#a35491" opacity="0.75"/><path d="M262 242Q254 256 240 264Q262 254 284 262Q270 256 262 242Z" fill="#a35491" opacity="0.75"/><path d="M262 250Q253 264 240 275Q262 262 288 275Q271 264 262 250Z" fill="#a35491" opacity="0.75"/><path d="M262 258Q252 272 237 278Q262 270 287 280Q272 272 262 258Z" fill="#a35491" opacity="0.75"/><path d="M309 285L312 210L315 285Z" fill="#602650"/><path d="M312 192Q311 206 306 212Q312 204 314 214Q313 206 312 192Z" fill="#a35491" opacity="0.75"/><path d="M312 200Q310 214 307 227Q312 212 318 219Q314 214 312 200Z" fill="#a35491" opacity="0.75"/><path d="M312 209Q309 223 308 230Q312 221 321 234Q315 223 312 209Z" fill="#a35491" opacity="0.75"/><path d="M312 217Q308 231 299 239Q312 229 324 237Q316 231 312 217Z" fill="#a35491" opacity="0.75"/><path d="M312 225Q307 239 303 248Q312 237 326 245Q317 239 312 225Z" fill="#a35491" opacity="0.75"/><path d="M312 234Q306 248 301 258Q312 246 327 258Q318 248 312 234Z" fill="#a35491" opacity="0.75"/><path d="M312 242Q305 256 291 262Q312 254 333 261Q319 256 312 242Z" fill="#a35491" opacity="0.75"/><path d="M312 250Q304 264 293 273Q312 262 333 274Q320 264 312 250Z" fill="#a35491" opacity="0.75"/><path d="M312 258Q303 272 290 281Q312 270 338 279Q321 272 312 258Z" fill="#a35491" opacity="0.75"/><path d="M380 285L383 224L386 285Z" fill="#602650"/><path d="M383 207Q382 221 377 232Q383 219 387 227Q384 221 383 207Z" fill="#a35491" opacity="0.75"/><path d="M383 216Q381 230 380 236Q383 228 392 236Q385 230 383 216Z" fill="#a35491" opacity="0.75"/><path d="M383 224Q380 238 378 244Q383 236 389 247Q386 238 383 224Z" fill="#a35491" opacity="0.75"/><path d="M383 233Q379 247 375 255Q383 245 394 259Q387 247 383 233Z" fill="#a35491" opacity="0.75"/><path d="M383 242Q378 256 366 267Q383 254 399 266Q388 256 383 242Z" fill="#a35491" opacity="0.75"/><path d="M383 251Q377 265 370 274Q383 263 401 277Q389 265 383 251Z" fill="#a35491" opacity="0.75"/><path d="M383 259Q376 273 362 280Q383 271 401 285Q390 273 383 259Z" fill="#a35491" opacity="0.75"/><path d="M414 285L417 197L420 285Z" fill="#602650"/><path d="M417 177Q416 191 410 202Q417 189 417 200Q418 191 417 177Z" fill="#a35491" opacity="0.75"/><path d="M417 186Q415 200 414 209Q417 198 421 209Q419 200 417 186Z" fill="#a35491" opacity="0.75"/><path d="M417 195Q414 209 410 220Q417 207 422 218Q420 209 417 195Z" fill="#a35491" opacity="0.75"/><path d="M417 203Q413 217 404 225Q417 215 430 227Q421 217 417 203Z" fill="#a35491" opacity="0.75"/><path d="M417 212Q412 226 404 237Q417 224 434 235Q422 226 417 212Z" fill="#a35491" opacity="0.75"/><path d="M417 221Q411 235 402 244Q417 233 433 246Q423 235 417 221Z" fill="#a35491" opacity="0.75"/><path d="M417 230Q410 244 398 253Q417 242 435 256Q424 244 417 230Z" fill="#a35491" opacity="0.75"/><path d="M417 239Q409 253 397 265Q417 251 442 260Q425 253 417 239Z" fill="#a35491" opacity="0.75"/><path d="M417 248Q407 262 394 274Q417 260 444 268Q427 262 417 248Z" fill="#a35491" opacity="0.75"/><path d="M417 256Q406 270 388 279Q417 268 440 277Q428 270 417 256Z" fill="#a35491" opacity="0.75"/><path d="M465 285L468 219L471 285Z" fill="#602650"/><path d="M468 202Q467 216 467 227Q468 214 474 222Q469 216 468 202Z" fill="#a35491" opacity="0.75"/><path d="M468 210Q466 224 465 234Q468 222 470 236Q470 224 468 210Z" fill="#a35491" opacity="0.75"/><path d="M468 218Q465 232 464 239Q468 230 479 241Q471 232 468 218Z" fill="#a35491" opacity="0.75"/><path d="M468 227Q464 241 458 254Q468 239 481 247Q472 241 468 227Z" fill="#a35491" opacity="0.75"/><path d="M468 235Q463 249 455 258Q468 247 479 255Q473 249 468 235Z" fill="#a35491" opacity="0.75"/><path d="M468 243Q462 257 452 268Q468 255 479 266Q474 257 468 243Z" fill="#a35491" opacity="0.75"/><path d="M468 251Q461 265 450 270Q468 263 484 275Q475 265 468 251Z" fill="#a35491" opacity="0.75"/><path d="M468 259Q460 273 448 279Q468 271 492 285Q476 273 468 259Z" fill="#a35491" opacity="0.75"/><path d="M525 285L528 226L531 285Z" fill="#602650"/><path d="M528 210Q527 224 524 229Q528 222 533 231Q529 224 528 210Z" fill="#a35491" opacity="0.75"/><path d="M528 218Q526 232 520 241Q528 230 536 244Q530 232 528 218Z" fill="#a35491" opacity="0.75"/><path d="M528 227Q525 241 519 247Q528 239 539 250Q531 241 528 227Z" fill="#a35491" opacity="0.75"/><path d="M528 235Q524 249 520 255Q528 247 534 260Q532 249 528 235Z" fill="#a35491" opacity="0.75"/><path d="M528 243Q523 257 515 263Q528 255 544 268Q533 257 528 243Z" fill="#a35491" opacity="0.75"/><path d="M528 252Q522 266 515 271Q528 264 546 271Q534 266 528 252Z" fill="#a35491" opacity="0.75"/><path d="M528 260Q521 274 513 283Q528 272 544 284Q535 274 528 260Z" fill="#a35491" opacity="0.75"/><path d="M594 285L597 196L600 285Z" fill="#602650"/><path d="M597 176Q596 190 592 199Q597 188 597 196Q598 190 597 176Z" fill="#a35491" opacity="0.75"/><path d="M597 184Q595 198 589 204Q597 196 599 206Q599 198 597 184Z" fill="#a35491" opacity="0.75"/><path d="M597 192Q594 206 588 217Q597 204 603 215Q600 206 597 192Z" fill="#a35491" opacity="0.75"/><path d="M597 200Q593 214 585 222Q597 212 603 221Q601 214 597 200Z" fill="#a35491" opacity="0.75"/><path d="M597 208Q592 222 581 233Q597 220 610 229Q602 222 597 208Z" fill="#a35491" opacity="0.75"/><path d="M597 216Q591 230 582 243Q597 228 608 242Q603 230 597 216Z" fill="#a35491" opacity="0.75"/><path d="M597 225Q590 239 579 248Q597 237 617 247Q604 239 597 225Z" fill="#a35491" opacity="0.75"/><path d="M597 233Q589 247 578 257Q597 245 620 254Q605 247 597 233Z" fill="#a35491" opacity="0.75"/><path d="M597 241Q588 255 578 265Q597 253 620 263Q606 255 597 241Z" fill="#a35491" opacity="0.75"/><path d="M597 249Q587 263 571 268Q597 261 618 268Q607 263 597 249Z" fill="#a35491" opacity="0.75"/><path d="M597 257Q586 271 572 278Q597 269 621 277Q608 271 597 257Z" fill="#a35491" opacity="0.75"/><path d="M659 285L662 182L665 285Z" fill="#602650"/><path d="M662 160Q661 174 659 187Q662 172 665 185Q663 174 662 160Z" fill="#a35491" opacity="0.75"/><path d="M662 169Q660 183 653 189Q662 181 665 188Q664 183 662 169Z" fill="#a35491" opacity="0.75"/><path d="M662 177Q659 191 653 199Q662 189 674 199Q665 191 662 177Z" fill="#a35491" opacity="0.75"/><path d="M662 186Q658 200 648 212Q662 198 670 206Q666 200 662 186Z" fill="#a35491" opacity="0.75"/><path d="M662 194Q657 208 648 214Q662 206 673 219Q667 208 662 194Z" fill="#a35491" opacity="0.75"/><path d="M662 203Q656 217 644 228Q662 215 674 229Q668 217 662 203Z" fill="#a35491" opacity="0.75"/><path d="M662 212Q655 226 641 235Q662 224 679 233Q669 226 662 212Z" fill="#a35491" opacity="0.75"/><path d="M662 220Q654 234 642 240Q662 232 686 246Q670 234 662 220Z" fill="#a35491" opacity="0.75"/><path d="M662 229Q653 243 636 255Q662 241 688 253Q671 243 662 229Z" fill="#a35491" opacity="0.75"/><path d="M662 238Q652 252 638 262Q662 250 688 259Q672 252 662 238Z" fill="#a35491" opacity="0.75"/><path d="M662 246Q651 260 634 266Q662 258 693 271Q673 260 662 246Z" fill="#a35491" opacity="0.75"/><path d="M662 255Q650 269 631 277Q662 267 695 278Q674 269 662 255Z" fill="#a35491" opacity="0.75"/><path d="M726 285L729 188L732 285Z" fill="#602650"/><path d="M729 167Q728 181 727 193Q729 179 734 193Q730 181 729 167Z" fill="#a35491" opacity="0.75"/><path d="M729 175Q727 189 725 201Q729 187 735 200Q731 189 729 175Z" fill="#a35491" opacity="0.75"/><path d="M729 183Q726 197 720 202Q729 195 733 205Q732 197 729 183Z" fill="#a35491" opacity="0.75"/><path d="M729 191Q725 205 716 217Q729 203 739 215Q733 205 729 191Z" fill="#a35491" opacity="0.75"/><path d="M729 199Q724 213 718 224Q729 211 741 218Q734 213 729 199Z" fill="#a35491" opacity="0.75"/><path d="M729 208Q723 222 717 232Q729 220 744 231Q735 222 729 208Z" fill="#a35491" opacity="0.75"/><path d="M729 216Q722 230 713 235Q729 228 748 237Q736 230 729 216Z" fill="#a35491" opacity="0.75"/><path d="M729 224Q721 238 706 245Q729 236 750 244Q737 238 729 224Z" fill="#a35491" opacity="0.75"/><path d="M729 232Q720 246 709 259Q729 244 751 254Q738 246 729 232Z" fill="#a35491" opacity="0.75"/><path d="M729 240Q719 254 705 264Q729 252 755 264Q739 254 729 240Z" fill="#a35491" opacity="0.75"/><path d="M729 248Q718 262 703 268Q729 260 753 269Q740 262 729 248Z" fill="#a35491" opacity="0.75"/><path d="M729 256Q717 270 702 278Q729 268 759 275Q741 270 729 256Z" fill="#a35491" opacity="0.75"/><path d="M754 285L757 203L760 285Z" fill="#602650"/><path d="M757 184Q756 198 753 208Q757 196 761 208Q758 198 757 184Z" fill="#a35491" opacity="0.75"/><path d="M757 192Q755 206 750 215Q757 204 762 215Q759 206 757 192Z" fill="#a35491" opacity="0.75"/><path d="M757 200Q754 214 747 227Q757 212 762 227Q760 214 757 200Z" fill="#a35491" opacity="0.75"/><path d="M757 209Q753 223 751 228Q757 221 766 234Q761 223 757 209Z" fill="#a35491" opacity="0.75"/><path d="M757 217Q752 231 748 239Q757 229 767 237Q762 231 757 217Z" fill="#a35491" opacity="0.75"/><path d="M757 225Q751 239 746 246Q757 237 772 245Q763 239 757 225Z" fill="#a35491" opacity="0.75"/><path d="M757 233Q750 247 740 260Q757 245 771 259Q764 247 757 233Z" fill="#a35491" opacity="0.75"/><path d="M757 241Q749 255 737 267Q757 253 778 262Q765 255 757 241Z" fill="#a35491" opacity="0.75"/><path d="M757 250Q748 264 738 272Q757 262 775 269Q766 264 757 250Z" fill="#a35491" opacity="0.75"/><path d="M757 258Q747 272 732 280Q757 270 780 278Q767 272 757 258Z" fill="#a35491" opacity="0.75"/><path d="M831 285L834 209L837 285Z" fill="#602650"/><path d="M834 191Q833 205 830 217Q834 203 833 216Q835 205 834 191Z" fill="#a35491" opacity="0.75"/><path d="M834 199Q832 213 832 219Q834 211 842 224Q836 213 834 199Z" fill="#a35491" opacity="0.75"/><path d="M834 208Q831 222 830 229Q834 220 841 230Q837 222 834 208Z" fill="#a35491" opacity="0.75"/><path d="M834 216Q830 230 828 240Q834 228 843 239Q838 230 834 216Z" fill="#a35491" opacity="0.75"/><path d="M834 225Q829 239 820 244Q834 237 843 250Q839 239 834 225Z" fill="#a35491" opacity="0.75"/><path d="M834 233Q828 247 817 259Q834 245 847 254Q840 247 834 233Z" fill="#a35491" opacity="0.75"/><path d="M834 241Q827 255 816 262Q834 253 851 268Q841 255 834 241Z" fill="#a35491" opacity="0.75"/><path d="M834 250Q826 264 817 275Q834 262 855 276Q842 264 834 250Z" fill="#a35491" opacity="0.75"/><path d="M834 258Q825 272 815 282Q834 270 858 278Q843 272 834 258Z" fill="#a35491" opacity="0.75"/><path d="M893 285L896 206L899 285Z" fill="#602650"/><path d="M896 187Q895 201 894 207Q896 199 902 210Q897 201 896 187Z" fill="#a35491" opacity="0.75"/><path d="M896 196Q894 210 894 219Q896 208 899 218Q898 210 896 196Z" fill="#a35491" opacity="0.75"/><path d="M896 205Q893 219 886 226Q896 217 906 229Q899 219 896 205Z" fill="#a35491" opacity="0.75"/><path d="M896 213Q892 227 885 234Q896 225 906 238Q900 227 896 213Z" fill="#a35491" opacity="0.75"/><path d="M896 222Q891 236 880 246Q896 234 906 245Q901 236 896 222Z" fill="#a35491" opacity="0.75"/><path d="M896 231Q890 245 883 254Q896 243 911 253Q902 245 896 231Z" fill="#a35491" opacity="0.75"/><path d="M896 240Q889 254 880 262Q896 252 915 261Q903 254 896 240Z" fill="#a35491" opacity="0.75"/><path d="M896 249Q888 263 872 272Q896 261 916 271Q904 263 896 249Z" fill="#a35491" opacity="0.75"/><path d="M896 257Q886 271 875 278Q896 269 916 283Q906 271 896 257Z" fill="#a35491" opacity="0.75"/><path d="M949 285L952 208L955 285Z" fill="#602650"/><path d="M952 189Q951 203 951 210Q952 201 953 214Q953 203 952 189Z" fill="#a35491" opacity="0.75"/><path d="M952 198Q950 212 947 221Q952 210 956 222Q954 212 952 198Z" fill="#a35491" opacity="0.75"/><path d="M952 206Q949 220 944 232Q952 218 963 226Q955 220 952 206Z" fill="#a35491" opacity="0.75"/><path d="M952 215Q948 229 945 237Q952 227 963 237Q956 229 952 215Z" fill="#a35491" opacity="0.75"/><path d="M952 223Q947 237 938 249Q952 235 969 243Q957 237 952 223Z" fill="#a35491" opacity="0.75"/><path d="M952 232Q946 246 936 257Q952 244 970 259Q958 246 952 232Z" fill="#a35491" opacity="0.75"/><path d="M952 241Q945 255 934 260Q952 253 974 267Q959 255 952 241Z" fill="#a35491" opacity="0.75"/><path d="M952 249Q944 263 932 272Q952 261 972 274Q960 263 952 249Z" fill="#a35491" opacity="0.75"/><path d="M952 258Q943 272 927 278Q952 270 979 278Q961 272 952 258Z" fill="#a35491" opacity="0.75"/><path d="M1012 285L1015 226L1018 285Z" fill="#602650"/><path d="M1015 210Q1014 224 1013 229Q1015 222 1020 231Q1016 224 1015 210Z" fill="#a35491" opacity="0.75"/><path d="M1015 218Q1013 232 1013 243Q1015 230 1018 238Q1017 232 1015 218Z" fill="#a35491" opacity="0.75"/><path d="M1015 227Q1012 241 1005 251Q1015 239 1024 247Q1018 241 1015 227Z" fill="#a35491" opacity="0.75"/><path d="M1015 235Q1011 249 1002 258Q1015 247 1026 257Q1019 249 1015 235Z" fill="#a35491" opacity="0.75"/><path d="M1015 243Q1010 257 1000 267Q1015 255 1024 265Q1020 257 1015 243Z" fill="#a35491" opacity="0.75"/><path d="M1015 252Q1009 266 1000 278Q1015 264 1031 278Q1021 266 1015 252Z" fill="#a35491" opacity="0.75"/><path d="M1015 260Q1008 274 997 281Q1015 272 1031 287Q1022 274 1015 260Z" fill="#a35491" opacity="0.75"/><path d="M1060 285L1063 228L1066 285Z" fill="#602650"/><path d="M1063 212Q1062 226 1057 235Q1063 224 1067 234Q1064 226 1063 212Z" fill="#a35491" opacity="0.75"/><path d="M1063 220Q1061 234 1056 244Q1063 232 1071 241Q1065 234 1063 220Z" fill="#a35491" opacity="0.75"/><path d="M1063 228Q1060 242 1052 250Q1063 240 1070 253Q1066 242 1063 228Z" fill="#a35491" opacity="0.75"/><path d="M1063 236Q1059 250 1051 262Q1063 248 1075 259Q1067 250 1063 236Z" fill="#a35491" opacity="0.75"/><path d="M1063 244Q1058 258 1048 271Q1063 256 1074 270Q1068 258 1063 244Z" fill="#a35491" opacity="0.75"/><path d="M1063 252Q1057 266 1046 273Q1063 264 1080 274Q1069 266 1063 252Z" fill="#a35491" opacity="0.75"/><path d="M1063 261Q1056 275 1050 284Q1063 273 1078 281Q1070 275 1063 261Z" fill="#a35491" opacity="0.75"/><path d="M1125 285L1128 193L1131 285Z" fill="#602650"/><path d="M1128 173Q1127 187 1122 197Q1128 185 1134 192Q1129 187 1128 173Z" fill="#a35491" opacity="0.75"/><path d="M1128 181Q1126 195 1119 205Q1128 193 1132 206Q1130 195 1128 181Z" fill="#a35491" opacity="0.75"/><path d="M1128 190Q1125 204 1118 212Q1128 202 1137 211Q1131 204 1128 190Z" fill="#a35491" opacity="0.75"/><path d="M1128 198Q1124 212 1115 218Q1128 210 1135 219Q1132 212 1128 198Z" fill="#a35491" opacity="0.75"/><path d="M1128 206Q1123 220 1117 230Q1128 218 1140 228Q1133 220 1128 206Z" fill="#a35491" opacity="0.75"/><path d="M1128 215Q1122 229 1115 240Q1128 227 1147 237Q1134 229 1128 215Z" fill="#a35491" opacity="0.75"/><path d="M1128 223Q1121 237 1107 243Q1128 235 1142 245Q1135 237 1128 223Z" fill="#a35491" opacity="0.75"/><path d="M1128 231Q1120 245 1111 255Q1128 243 1150 253Q1136 245 1128 231Z" fill="#a35491" opacity="0.75"/><path d="M1128 240Q1119 254 1108 261Q1128 252 1153 259Q1137 254 1128 240Z" fill="#a35491" opacity="0.75"/><path d="M1128 248Q1118 262 1105 269Q1128 260 1153 271Q1138 262 1128 248Z" fill="#a35491" opacity="0.75"/><path d="M1128 256Q1117 270 1099 281Q1128 268 1155 281Q1139 270 1128 256Z" fill="#a35491" opacity="0.75"/><path d="M1172 285L1175 185L1178 285Z" fill="#602650"/><path d="M1175 164Q1174 178 1174 186Q1175 176 1177 187Q1176 178 1175 164Z" fill="#a35491" opacity="0.75"/><path d="M1175 172Q1173 186 1172 192Q1175 184 1178 192Q1177 186 1175 172Z" fill="#a35491" opacity="0.75"/><path d="M1175 181Q1172 195 1168 203Q1175 193 1181 207Q1178 195 1175 181Z" fill="#a35491" opacity="0.75"/><path d="M1175 189Q1171 203 1161 214Q1175 201 1187 215Q1179 203 1175 189Z" fill="#a35491" opacity="0.75"/><path d="M1175 197Q1170 211 1161 222Q1175 209 1188 223Q1180 211 1175 197Z" fill="#a35491" opacity="0.75"/><path d="M1175 206Q1169 220 1164 225Q1175 218 1193 225Q1181 220 1175 206Z" fill="#a35491" opacity="0.75"/><path d="M1175 214Q1168 228 1159 237Q1175 226 1195 239Q1182 228 1175 214Z" fill="#a35491" opacity="0.75"/><path d="M1175 222Q1167 236 1158 248Q1175 234 1192 245Q1183 236 1175 222Z" fill="#a35491" opacity="0.75"/><path d="M1175 231Q1166 245 1149 257Q1175 243 1196 255Q1184 245 1175 231Z" fill="#a35491" opacity="0.75"/><path d="M1175 239Q1165 253 1147 260Q1175 251 1203 262Q1185 253 1175 239Z" fill="#a35491" opacity="0.75"/><path d="M1175 247Q1164 261 1150 271Q1175 259 1203 269Q1186 261 1175 247Z" fill="#a35491" opacity="0.75"/><path d="M1175 256Q1163 270 1142 278Q1175 268 1206 278Q1187 270 1175 256Z" fill="#a35491" opacity="0.75"/><path d="M1249 285L1252 213L1255 285Z" fill="#602650"/><path d="M1252 195Q1251 209 1247 217Q1252 207 1252 215Q1253 209 1252 195Z" fill="#a35491" opacity="0.75"/><path d="M1252 204Q1250 218 1248 225Q1252 216 1257 231Q1254 218 1252 204Z" fill="#a35491" opacity="0.75"/><path d="M1252 213Q1249 227 1248 233Q1252 225 1257 236Q1255 227 1252 213Z" fill="#a35491" opacity="0.75"/><path d="M1252 222Q1248 236 1244 243Q1252 234 1263 247Q1256 236 1252 222Z" fill="#a35491" opacity="0.75"/><path d="M1252 231Q1247 245 1241 256Q1252 243 1264 252Q1257 245 1252 231Z" fill="#a35491" opacity="0.75"/><path d="M1252 240Q1246 254 1234 261Q1252 252 1266 263Q1258 254 1252 240Z" fill="#a35491" opacity="0.75"/><path d="M1252 249Q1244 263 1231 270Q1252 261 1269 275Q1260 263 1252 249Z" fill="#a35491" opacity="0.75"/><path d="M1252 258Q1243 272 1228 278Q1252 270 1272 279Q1261 272 1252 258Z" fill="#a35491" opacity="0.75"/><path d="M1306 285L1309 218L1312 285Z" fill="#602650"/><path d="M1309 201Q1308 215 1308 221Q1309 213 1311 220Q1310 215 1309 201Z" fill="#a35491" opacity="0.75"/><path d="M1309 209Q1307 223 1300 235Q1309 221 1312 232Q1311 223 1309 209Z" fill="#a35491" opacity="0.75"/><path d="M1309 218Q1306 232 1300 244Q1309 230 1314 237Q1312 232 1309 218Z" fill="#a35491" opacity="0.75"/><path d="M1309 226Q1305 240 1300 252Q1309 238 1317 246Q1313 240 1309 226Z" fill="#a35491" opacity="0.75"/><path d="M1309 234Q1304 248 1297 255Q1309 246 1322 259Q1314 248 1309 234Z" fill="#a35491" opacity="0.75"/><path d="M1309 243Q1303 257 1295 262Q1309 255 1325 267Q1315 257 1309 243Z" fill="#a35491" opacity="0.75"/><path d="M1309 251Q1302 265 1290 270Q1309 263 1325 270Q1316 265 1309 251Z" fill="#a35491" opacity="0.75"/><path d="M1309 259Q1301 273 1293 279Q1309 271 1331 286Q1317 273 1309 259Z" fill="#a35491" opacity="0.75"/><path d="M1331 285L1334 184L1337 285Z" fill="#602650"/><path d="M1334 163Q1333 177 1330 187Q1334 175 1334 184Q1335 177 1334 163Z" fill="#a35491" opacity="0.75"/><path d="M1334 171Q1332 185 1327 197Q1334 183 1339 191Q1336 185 1334 171Z" fill="#a35491" opacity="0.75"/><path d="M1334 180Q1331 194 1323 202Q1334 192 1342 204Q1337 194 1334 180Z" fill="#a35491" opacity="0.75"/><path d="M1334 188Q1330 202 1321 209Q1334 200 1346 210Q1338 202 1334 188Z" fill="#a35491" opacity="0.75"/><path d="M1334 197Q1329 211 1320 218Q1334 209 1350 218Q1339 211 1334 197Z" fill="#a35491" opacity="0.75"/><path d="M1334 205Q1328 219 1319 227Q1334 217 1348 231Q1340 219 1334 205Z" fill="#a35491" opacity="0.75"/><path d="M1334 213Q1327 227 1320 235Q1334 225 1349 238Q1341 227 1334 213Z" fill="#a35491" opacity="0.75"/><path d="M1334 222Q1326 236 1311 241Q1334 234 1357 244Q1342 236 1334 222Z" fill="#a35491" opacity="0.75"/><path d="M1334 230Q1325 244 1314 252Q1334 242 1360 253Q1343 244 1334 230Z" fill="#a35491" opacity="0.75"/><path d="M1334 239Q1324 253 1306 258Q1334 251 1360 263Q1344 253 1334 239Z" fill="#a35491" opacity="0.75"/><path d="M1334 247Q1323 261 1310 267Q1334 259 1363 269Q1345 261 1334 247Z" fill="#a35491" opacity="0.75"/><path d="M1334 255Q1322 269 1304 276Q1334 267 1363 279Q1346 269 1334 255Z" fill="#a35491" opacity="0.75"/><path d="M1393 285L1396 226L1399 285Z" fill="#602650"/><path d="M1396 209Q1395 223 1393 234Q1396 221 1401 234Q1397 223 1396 209Z" fill="#a35491" opacity="0.75"/><path d="M1396 217Q1394 231 1389 243Q1396 229 1397 244Q1398 231 1396 217Z" fill="#a35491" opacity="0.75"/><path d="M1396 226Q1393 240 1387 250Q1396 238 1405 246Q1399 240 1396 226Z" fill="#a35491" opacity="0.75"/><path d="M1396 234Q1392 248 1388 259Q1396 246 1409 259Q1400 248 1396 234Z" fill="#a35491" opacity="0.75"/><path d="M1396 243Q1391 257 1386 267Q1396 255 1410 264Q1401 257 1396 243Z" fill="#a35491" opacity="0.75"/><path d="M1396 251Q1390 265 1381 275Q1396 263 1408 278Q1402 265 1396 251Z" fill="#a35491" opacity="0.75"/><path d="M1396 260Q1389 274 1375 282Q1396 272 1411 287Q1403 274 1396 260Z" fill="#a35491" opacity="0.75"/><path d="M67 310L70 31L73 310Z" fill="#602650"/><path d="M70 -10Q69 4 64 13Q70 2 75 9Q71 4 70 -10Z" fill="#cc66bb" opacity="0.95"/><path d="M70 -2Q68 12 68 18Q70 10 76 22Q72 12 70 -2Z" fill="#cc66bb" opacity="0.95"/><path d="M70 6Q67 20 64 28Q70 18 77 30Q73 20 70 6Z" fill="#cc66bb" opacity="0.95"/><path d="M70 15Q66 29 60 39Q70 27 79 37Q74 29 70 15Z" fill="#cc66bb" opacity="0.95"/><path d="M70 23Q65 37 54 47Q70 35 82 44Q75 37 70 23Z" fill="#cc66bb" opacity="0.95"/><path d="M70 31Q64 45 57 56Q70 43 84 51Q76 45 70 31Z" fill="#cc66bb" opacity="0.95"/><path d="M70 39Q63 53 53 59Q70 51 84 62Q77 53 70 39Z" fill="#cc66bb" opacity="0.95"/><path d="M70 47Q62 61 47 70Q70 59 90 67Q78 61 70 47Z" fill="#cc66bb" opacity="0.95"/><path d="M70 56Q61 70 49 75Q70 68 94 81Q79 70 70 56Z" fill="#cc66bb" opacity="0.95"/><path d="M70 64Q60 78 45 83Q70 76 95 86Q80 78 70 64Z" fill="#cc66bb" opacity="0.95"/><path d="M70 72Q59 86 47 92Q70 84 100 99Q81 86 70 72Z" fill="#cc66bb" opacity="0.95"/><path d="M70 80Q58 94 42 106Q70 92 97 107Q82 94 70 80Z" fill="#cc66bb" opacity="0.95"/><path d="M70 88Q57 102 38 115Q70 100 105 109Q83 102 70 88Z" fill="#cc66bb" opacity="0.95"/><path d="M70 97Q56 111 38 123Q70 109 101 118Q84 111 70 97Z" fill="#cc66bb" opacity="0.95"/><path d="M70 105Q55 119 35 125Q70 117 110 126Q85 119 70 105Z" fill="#cc66bb" opacity="0.95"/><path d="M70 113Q54 127 33 133Q70 125 109 139Q86 127 70 113Z" fill="#cc66bb" opacity="0.95"/><path d="M70 121Q53 135 26 142Q70 133 112 143Q87 135 70 121Z" fill="#cc66bb" opacity="0.95"/><path d="M70 130Q52 144 22 150Q70 142 112 156Q88 144 70 130Z" fill="#cc66bb" opacity="0.95"/><path d="M70 138Q51 152 25 164Q70 150 114 163Q89 152 70 138Z" fill="#cc66bb" opacity="0.95"/><path d="M70 146Q50 160 18 169Q70 158 120 168Q90 160 70 146Z" fill="#cc66bb" opacity="0.95"/><path d="M70 154Q49 168 21 178Q70 166 122 180Q91 168 70 154Z" fill="#cc66bb" opacity="0.95"/><path d="M70 162Q48 176 13 189Q70 174 125 184Q92 176 70 162Z" fill="#cc66bb" opacity="0.95"/><path d="M70 171Q47 185 16 192Q70 183 131 194Q93 185 70 171Z" fill="#cc66bb" opacity="0.95"/><path d="M70 179Q46 193 10 204Q70 191 129 199Q94 193 70 179Z" fill="#cc66bb" opacity="0.95"/><path d="M70 187Q45 201 10 206Q70 199 134 208Q95 201 70 187Z" fill="#cc66bb" opacity="0.95"/><path d="M70 195Q44 209 7 222Q70 207 135 219Q96 209 70 195Z" fill="#cc66bb" opacity="0.95"/><path d="M70 203Q43 217 2 222Q70 215 133 224Q97 217 70 203Z" fill="#cc66bb" opacity="0.95"/><path d="M70 212Q42 226 2 234Q70 224 139 238Q98 226 70 212Z" fill="#cc66bb" opacity="0.95"/><path d="M70 220Q41 234 -4 241Q70 232 143 239Q99 234 70 220Z" fill="#cc66bb" opacity="0.95"/><path d="M70 228Q40 242 -8 250Q70 240 141 250Q100 242 70 228Z" fill="#cc66bb" opacity="0.95"/><path d="M70 236Q39 250 -9 260Q70 248 147 257Q101 250 70 236Z" fill="#cc66bb" opacity="0.95"/><path d="M70 244Q38 258 -8 267Q70 256 146 271Q102 258 70 244Z" fill="#cc66bb" opacity="0.95"/><path d="M70 253Q38 267 -13 273Q70 265 148 277Q102 267 70 253Z" fill="#cc66bb" opacity="0.95"/><path d="M70 261Q37 275 -11 286Q70 273 153 282Q103 275 70 261Z" fill="#cc66bb" opacity="0.95"/><circle cx="9" cy="185" r="1.8" fill="#fbe8fc"/><circle cx="51" cy="184" r="1.6" fill="#fbe8fc"/><circle cx="124" cy="169" r="1.3" fill="#fbe8fc"/><circle cx="120" cy="287" r="1.7" fill="#fbe8fc"/><circle cx="58" cy="254" r="1.1" fill="#fbe8fc"/><circle cx="105" cy="292" r="1.8" fill="#fbe8fc"/><circle cx="125" cy="270" r="1.3" fill="#fbe8fc"/><circle cx="83" cy="208" r="1.9" fill="#fbe8fc"/><circle cx="109" cy="265" r="1.4" fill="#fbe8fc"/><circle cx="45" cy="286" r="2.2" fill="#fbe8fc"/><circle cx="105" cy="173" r="1.0" fill="#fbe8fc"/><circle cx="113" cy="167" r="1.7" fill="#fbe8fc"/><circle cx="100" cy="217" r="1.3" fill="#fbe8fc"/><circle cx="21" cy="255" r="1.1" fill="#fbe8fc"/><circle cx="50" cy="167" r="2.0" fill="#fbe8fc"/><circle cx="113" cy="173" r="1.4" fill="#fbe8fc"/><circle cx="77" cy="220" r="2.1" fill="#fbe8fc"/><circle cx="73" cy="249" r="1.9" fill="#fbe8fc"/><circle cx="128" cy="258" r="2.2" fill="#fbe8fc"/><circle cx="10" cy="250" r="1.3" fill="#fbe8fc"/><circle cx="100" cy="133" r="2.0" fill="#fbe8fc"/><circle cx="49" cy="144" r="1.5" fill="#fbe8fc"/><circle cx="38" cy="140" r="1.9" fill="#fbe8fc"/><circle cx="94" cy="181" r="2.4" fill="#fbe8fc"/><circle cx="66" cy="151" r="2.0" fill="#fbe8fc"/><circle cx="114" cy="220" r="2.0" fill="#fbe8fc"/><circle cx="79" cy="242" r="1.3" fill="#fbe8fc"/><circle cx="85" cy="281" r="2.3" fill="#fbe8fc"/><circle cx="26" cy="290" r="1.1" fill="#fbe8fc"/><circle cx="123" cy="236" r="1.2" fill="#fbe8fc"/><circle cx="12" cy="287" r="2.0" fill="#fbe8fc"/><circle cx="87" cy="176" r="2.0" fill="#fbe8fc"/><circle cx="16" cy="194" r="1.5" fill="#fbe8fc"/><circle cx="109" cy="155" r="2.2" fill="#fbe8fc"/><circle cx="16" cy="147" r="2.3" fill="#fbe8fc"/><circle cx="125" cy="276" r="1.3" fill="#fbe8fc"/><circle cx="22" cy="289" r="2.2" fill="#fbe8fc"/><circle cx="109" cy="186" r="2.2" fill="#fbe8fc"/><circle cx="86" cy="246" r="1.1" fill="#fbe8fc"/><circle cx="20" cy="165" r="1.3" fill="#fbe8fc"/><circle cx="48" cy="222" r="1.0" fill="#fbe8fc"/><circle cx="40" cy="246" r="2.0" fill="#fbe8fc"/><circle cx="54" cy="240" r="2.3" fill="#fbe8fc"/><circle cx="70" cy="149" r="1.9" fill="#fbe8fc"/><circle cx="12" cy="224" r="1.6" fill="#fbe8fc"/><circle cx="104" cy="235" r="2.0" fill="#fbe8fc"/><circle cx="75" cy="258" r="2.2" fill="#fbe8fc"/><circle cx="19" cy="155" r="1.2" fill="#fbe8fc"/><circle cx="8" cy="260" r="2.1" fill="#fbe8fc"/><circle cx="129" cy="294" r="1.7" fill="#fbe8fc"/><circle cx="69" cy="159" r="1.3" fill="#fbe8fc"/><path d="M167 310L170 121L173 310Z" fill="#602650"/><path d="M170 90Q169 104 168 117Q170 102 173 114Q171 104 170 90Z" fill="#dd80cc" opacity="0.95"/><path d="M170 98Q168 112 162 124Q170 110 178 119Q172 112 170 98Z" fill="#dd80cc" opacity="0.95"/><path d="M170 106Q167 120 160 133Q170 118 180 129Q173 120 170 106Z" fill="#dd80cc" opacity="0.95"/><path d="M170 115Q166 129 164 138Q170 127 177 136Q174 129 170 115Z" fill="#dd80cc" opacity="0.95"/><path d="M170 123Q165 137 154 149Q170 135 185 148Q175 137 170 123Z" fill="#dd80cc" opacity="0.95"/><path d="M170 131Q164 145 155 155Q170 143 184 153Q176 145 170 131Z" fill="#dd80cc" opacity="0.95"/><path d="M170 139Q163 153 152 163Q170 151 185 166Q177 153 170 139Z" fill="#dd80cc" opacity="0.95"/><path d="M170 148Q162 162 151 174Q170 160 187 171Q178 162 170 148Z" fill="#dd80cc" opacity="0.95"/><path d="M170 156Q161 170 149 180Q170 168 188 179Q179 170 170 156Z" fill="#dd80cc" opacity="0.95"/><path d="M170 164Q160 178 146 190Q170 176 194 187Q180 178 170 164Z" fill="#dd80cc" opacity="0.95"/><path d="M170 172Q159 186 141 195Q170 184 199 193Q181 186 170 172Z" fill="#dd80cc" opacity="0.95"/><path d="M170 180Q158 194 138 202Q170 192 201 205Q182 194 170 180Z" fill="#dd80cc" opacity="0.95"/><path d="M170 189Q157 203 138 210Q170 201 204 214Q183 203 170 189Z" fill="#dd80cc" opacity="0.95"/><path d="M170 197Q156 211 136 222Q170 209 208 222Q184 211 170 197Z" fill="#dd80cc" opacity="0.95"/><path d="M170 205Q155 219 134 227Q170 217 205 232Q185 219 170 205Z" fill="#dd80cc" opacity="0.95"/><path d="M170 213Q154 227 129 240Q170 225 213 234Q186 227 170 213Z" fill="#dd80cc" opacity="0.95"/><path d="M170 221Q153 235 129 242Q170 233 209 242Q187 235 170 221Z" fill="#dd80cc" opacity="0.95"/><path d="M170 230Q152 244 124 251Q170 242 213 250Q188 244 170 230Z" fill="#dd80cc" opacity="0.95"/><path d="M170 238Q151 252 126 259Q170 250 220 261Q189 252 170 238Z" fill="#dd80cc" opacity="0.95"/><path d="M170 246Q150 260 117 272Q170 258 219 267Q190 260 170 246Z" fill="#dd80cc" opacity="0.95"/><path d="M170 254Q149 268 122 276Q170 266 218 275Q191 268 170 254Z" fill="#dd80cc" opacity="0.95"/><path d="M170 263Q148 277 118 282Q170 275 222 288Q192 277 170 263Z" fill="#dd80cc" opacity="0.95"/><path d="M170 271Q147 285 115 294Q170 283 228 297Q193 285 170 271Z" fill="#dd80cc" opacity="0.95"/><circle cx="184" cy="224" r="2.2" fill="#fbe8fc"/><circle cx="182" cy="232" r="1.3" fill="#fbe8fc"/><circle cx="143" cy="285" r="1.6" fill="#fbe8fc"/><circle cx="150" cy="219" r="2.3" fill="#fbe8fc"/><circle cx="148" cy="253" r="2.0" fill="#fbe8fc"/><circle cx="141" cy="201" r="1.7" fill="#fbe8fc"/><circle cx="130" cy="200" r="1.7" fill="#fbe8fc"/><circle cx="184" cy="199" r="2.3" fill="#fbe8fc"/><circle cx="156" cy="298" r="2.2" fill="#fbe8fc"/><circle cx="204" cy="287" r="1.4" fill="#fbe8fc"/><circle cx="146" cy="217" r="2.3" fill="#fbe8fc"/><circle cx="145" cy="259" r="2.2" fill="#fbe8fc"/><circle cx="166" cy="276" r="1.7" fill="#fbe8fc"/><circle cx="129" cy="208" r="1.5" fill="#fbe8fc"/><circle cx="157" cy="214" r="1.6" fill="#fbe8fc"/><circle cx="211" cy="278" r="1.7" fill="#fbe8fc"/><circle cx="206" cy="215" r="1.9" fill="#fbe8fc"/><circle cx="182" cy="270" r="1.5" fill="#fbe8fc"/><circle cx="133" cy="291" r="2.3" fill="#fbe8fc"/><circle cx="181" cy="222" r="1.8" fill="#fbe8fc"/><circle cx="137" cy="264" r="1.6" fill="#fbe8fc"/><circle cx="208" cy="187" r="2.4" fill="#fbe8fc"/><circle cx="209" cy="246" r="1.2" fill="#fbe8fc"/><circle cx="206" cy="292" r="2.1" fill="#fbe8fc"/><circle cx="144" cy="225" r="2.0" fill="#fbe8fc"/><circle cx="196" cy="283" r="1.9" fill="#fbe8fc"/><circle cx="198" cy="208" r="1.6" fill="#fbe8fc"/><circle cx="212" cy="212" r="1.9" fill="#fbe8fc"/><circle cx="194" cy="245" r="2.1" fill="#fbe8fc"/><circle cx="147" cy="218" r="2.0" fill="#fbe8fc"/><circle cx="211" cy="221" r="1.7" fill="#fbe8fc"/><circle cx="196" cy="207" r="1.5" fill="#fbe8fc"/><circle cx="183" cy="263" r="1.7" fill="#fbe8fc"/><circle cx="180" cy="290" r="2.3" fill="#fbe8fc"/><circle cx="141" cy="264" r="1.5" fill="#fbe8fc"/><path d="M257 310L260 193L263 310Z" fill="#602650"/><path d="M260 170Q259 184 260 196Q260 182 265 190Q261 184 260 170Z" fill="#cc66bb" opacity="0.95"/><path d="M260 178Q258 192 258 202Q260 190 261 197Q262 192 260 178Z" fill="#cc66bb" opacity="0.95"/><path d="M260 187Q257 201 256 211Q260 199 266 207Q263 201 260 187Z" fill="#cc66bb" opacity="0.95"/><path d="M260 195Q256 209 247 216Q260 207 272 217Q264 209 260 195Z" fill="#cc66bb" opacity="0.95"/><path d="M260 203Q255 217 245 230Q260 215 275 224Q265 217 260 203Z" fill="#cc66bb" opacity="0.95"/><path d="M260 212Q254 226 248 236Q260 224 277 236Q266 226 260 212Z" fill="#cc66bb" opacity="0.95"/><path d="M260 220Q253 234 246 245Q260 232 280 241Q267 234 260 220Z" fill="#cc66bb" opacity="0.95"/><path d="M260 228Q252 242 241 252Q260 240 282 251Q268 242 260 228Z" fill="#cc66bb" opacity="0.95"/><path d="M260 237Q251 251 240 260Q260 249 281 258Q269 251 260 237Z" fill="#cc66bb" opacity="0.95"/><path d="M260 245Q250 259 232 268Q260 257 282 268Q270 259 260 245Z" fill="#cc66bb" opacity="0.95"/><path d="M260 254Q249 268 230 277Q260 266 288 277Q271 268 260 254Z" fill="#cc66bb" opacity="0.95"/><path d="M260 262Q248 276 233 281Q260 274 293 285Q272 276 260 262Z" fill="#cc66bb" opacity="0.95"/><path d="M260 270Q247 284 228 295Q260 282 295 292Q273 284 260 270Z" fill="#cc66bb" opacity="0.95"/><path d="M260 279Q246 293 224 305Q260 291 292 303Q274 293 260 279Z" fill="#cc66bb" opacity="0.95"/><circle cx="267" cy="301" r="1.9" fill="#fbe8fc"/><circle cx="269" cy="237" r="1.5" fill="#fbe8fc"/><circle cx="285" cy="267" r="1.7" fill="#fbe8fc"/><circle cx="281" cy="301" r="2.0" fill="#fbe8fc"/><circle cx="267" cy="279" r="2.2" fill="#fbe8fc"/><circle cx="253" cy="270" r="1.7" fill="#fbe8fc"/><circle cx="274" cy="288" r="1.6" fill="#fbe8fc"/><circle cx="256" cy="264" r="2.2" fill="#fbe8fc"/><circle cx="249" cy="244" r="1.6" fill="#fbe8fc"/><circle cx="260" cy="284" r="1.7" fill="#fbe8fc"/><circle cx="285" cy="257" r="2.1" fill="#fbe8fc"/><circle cx="251" cy="281" r="1.4" fill="#fbe8fc"/><circle cx="264" cy="258" r="2.1" fill="#fbe8fc"/><circle cx="236" cy="252" r="2.2" fill="#fbe8fc"/><circle cx="262" cy="300" r="1.4" fill="#fbe8fc"/><circle cx="234" cy="290" r="2.3" fill="#fbe8fc"/><circle cx="266" cy="256" r="2.1" fill="#fbe8fc"/><circle cx="281" cy="260" r="1.9" fill="#fbe8fc"/><circle cx="267" cy="254" r="1.8" fill="#fbe8fc"/><circle cx="269" cy="288" r="1.9" fill="#fbe8fc"/><circle cx="258" cy="249" r="1.1" fill="#fbe8fc"/><path d="M1177 310L1180 175L1183 310Z" fill="#602650"/><path d="M1180 150Q1179 164 1180 172Q1180 162 1179 176Q1181 164 1180 150Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 158Q1178 172 1171 184Q1180 170 1182 180Q1182 172 1180 158Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 167Q1177 181 1174 193Q1180 179 1185 186Q1183 181 1180 167Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 175Q1176 189 1166 199Q1180 187 1191 202Q1184 189 1180 175Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 184Q1175 198 1167 207Q1180 196 1195 209Q1185 198 1180 184Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 192Q1174 206 1164 217Q1180 204 1194 212Q1186 206 1180 192Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 201Q1173 215 1164 224Q1180 213 1202 225Q1187 215 1180 201Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 209Q1172 223 1157 234Q1180 221 1201 229Q1188 223 1180 209Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 218Q1171 232 1157 244Q1180 230 1204 240Q1189 232 1180 218Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 226Q1170 240 1151 250Q1180 238 1209 252Q1190 240 1180 226Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 234Q1169 248 1150 254Q1180 246 1208 256Q1191 248 1180 234Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 243Q1168 257 1150 265Q1180 255 1212 269Q1192 257 1180 243Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 251Q1167 265 1146 276Q1180 263 1214 271Q1193 265 1180 251Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 260Q1166 274 1147 281Q1180 272 1216 283Q1194 274 1180 260Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 268Q1165 282 1143 294Q1180 280 1221 288Q1195 282 1180 268Z" fill="#cc66bb" opacity="0.95"/><path d="M1180 277Q1164 291 1136 296Q1180 289 1224 301Q1196 291 1180 277Z" fill="#cc66bb" opacity="0.95"/><circle cx="1187" cy="270" r="1.4" fill="#fbe8fc"/><circle cx="1186" cy="223" r="2.2" fill="#fbe8fc"/><circle cx="1187" cy="276" r="2.3" fill="#fbe8fc"/><circle cx="1194" cy="264" r="1.2" fill="#fbe8fc"/><circle cx="1208" cy="293" r="2.3" fill="#fbe8fc"/><circle cx="1160" cy="236" r="1.7" fill="#fbe8fc"/><circle cx="1197" cy="265" r="1.4" fill="#fbe8fc"/><circle cx="1195" cy="275" r="1.4" fill="#fbe8fc"/><circle cx="1187" cy="249" r="2.1" fill="#fbe8fc"/><circle cx="1186" cy="231" r="2.0" fill="#fbe8fc"/><circle cx="1151" cy="290" r="2.2" fill="#fbe8fc"/><circle cx="1185" cy="222" r="1.3" fill="#fbe8fc"/><circle cx="1173" cy="271" r="2.1" fill="#fbe8fc"/><circle cx="1164" cy="265" r="2.0" fill="#fbe8fc"/><circle cx="1169" cy="280" r="1.2" fill="#fbe8fc"/><circle cx="1205" cy="240" r="2.1" fill="#fbe8fc"/><circle cx="1167" cy="291" r="2.2" fill="#fbe8fc"/><circle cx="1210" cy="290" r="2.4" fill="#fbe8fc"/><circle cx="1198" cy="257" r="2.1" fill="#fbe8fc"/><circle cx="1180" cy="258" r="1.8" fill="#fbe8fc"/><circle cx="1179" cy="271" r="2.1" fill="#fbe8fc"/><circle cx="1193" cy="221" r="1.4" fill="#fbe8fc"/><circle cx="1153" cy="270" r="2.0" fill="#fbe8fc"/><circle cx="1206" cy="254" r="1.0" fill="#fbe8fc"/><circle cx="1173" cy="258" r="1.8" fill="#fbe8fc"/><path d="M1287 310L1290 94L1293 310Z" fill="#602650"/><path d="M1290 60Q1289 74 1290 81Q1290 72 1293 86Q1291 74 1290 60Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 68Q1288 82 1288 91Q1290 80 1295 92Q1292 82 1290 68Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 77Q1287 91 1280 97Q1290 89 1295 101Q1293 91 1290 77Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 85Q1286 99 1279 108Q1290 97 1299 108Q1294 99 1290 85Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 93Q1285 107 1275 113Q1290 105 1306 115Q1295 107 1290 93Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 102Q1284 116 1272 126Q1290 114 1307 122Q1296 116 1290 102Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 110Q1283 124 1273 132Q1290 122 1308 129Q1297 124 1290 110Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 118Q1282 132 1266 145Q1290 130 1313 141Q1298 132 1290 118Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 126Q1281 140 1268 148Q1290 138 1315 149Q1299 140 1290 126Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 135Q1280 149 1269 160Q1290 147 1317 161Q1300 149 1290 135Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 143Q1279 157 1261 162Q1290 155 1315 164Q1301 157 1290 143Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 151Q1278 165 1257 171Q1290 163 1320 177Q1302 165 1290 151Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 160Q1277 174 1257 186Q1290 172 1326 179Q1303 174 1290 160Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 168Q1276 182 1256 190Q1290 180 1322 195Q1304 182 1290 168Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 176Q1275 190 1251 200Q1290 188 1329 203Q1305 190 1290 176Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 185Q1274 199 1251 207Q1290 197 1329 205Q1306 199 1290 185Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 193Q1273 207 1251 220Q1290 205 1330 212Q1307 207 1290 193Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 201Q1272 215 1243 223Q1290 213 1338 227Q1308 215 1290 201Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 210Q1271 224 1245 229Q1290 222 1340 234Q1309 224 1290 210Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 218Q1270 232 1241 245Q1290 230 1336 238Q1310 232 1290 218Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 226Q1269 240 1240 253Q1290 238 1344 248Q1311 240 1290 226Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 234Q1268 248 1236 260Q1290 246 1342 256Q1312 248 1290 234Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 243Q1267 257 1231 263Q1290 255 1347 263Q1313 257 1290 243Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 251Q1266 265 1228 271Q1290 263 1351 270Q1314 265 1290 251Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 259Q1265 273 1229 280Q1290 271 1349 286Q1315 273 1290 259Z" fill="#dd80cc" opacity="0.95"/><path d="M1290 268Q1264 282 1223 294Q1290 280 1358 294Q1316 282 1290 268Z" fill="#dd80cc" opacity="0.95"/><circle cx="1255" cy="239" r="1.1" fill="#fbe8fc"/><circle cx="1331" cy="187" r="1.9" fill="#fbe8fc"/><circle cx="1285" cy="253" r="2.2" fill="#fbe8fc"/><circle cx="1288" cy="215" r="1.2" fill="#fbe8fc"/><circle cx="1263" cy="291" r="2.0" fill="#fbe8fc"/><circle cx="1295" cy="279" r="2.2" fill="#fbe8fc"/><circle cx="1268" cy="244" r="1.2" fill="#fbe8fc"/><circle cx="1268" cy="187" r="1.5" fill="#fbe8fc"/><circle cx="1258" cy="233" r="1.4" fill="#fbe8fc"/><circle cx="1329" cy="283" r="2.4" fill="#fbe8fc"/><circle cx="1247" cy="180" r="1.9" fill="#fbe8fc"/><circle cx="1262" cy="235" r="1.4" fill="#fbe8fc"/><circle cx="1267" cy="271" r="1.5" fill="#fbe8fc"/><circle cx="1337" cy="166" r="2.3" fill="#fbe8fc"/><circle cx="1251" cy="260" r="2.3" fill="#fbe8fc"/><circle cx="1248" cy="202" r="1.4" fill="#fbe8fc"/><circle cx="1336" cy="296" r="2.1" fill="#fbe8fc"/><circle cx="1275" cy="280" r="1.0" fill="#fbe8fc"/><circle cx="1322" cy="228" r="1.3" fill="#fbe8fc"/><circle cx="1284" cy="178" r="1.3" fill="#fbe8fc"/><circle cx="1297" cy="280" r="1.3" fill="#fbe8fc"/><circle cx="1316" cy="204" r="1.3" fill="#fbe8fc"/><circle cx="1250" cy="286" r="1.9" fill="#fbe8fc"/><circle cx="1290" cy="262" r="1.3" fill="#fbe8fc"/><circle cx="1301" cy="205" r="2.1" fill="#fbe8fc"/><circle cx="1298" cy="271" r="1.1" fill="#fbe8fc"/><circle cx="1312" cy="244" r="2.0" fill="#fbe8fc"/><circle cx="1247" cy="191" r="1.5" fill="#fbe8fc"/><circle cx="1323" cy="184" r="1.7" fill="#fbe8fc"/><circle cx="1243" cy="178" r="1.7" fill="#fbe8fc"/><circle cx="1326" cy="263" r="1.3" fill="#fbe8fc"/><circle cx="1322" cy="250" r="1.2" fill="#fbe8fc"/><circle cx="1278" cy="219" r="1.0" fill="#fbe8fc"/><circle cx="1292" cy="239" r="1.7" fill="#fbe8fc"/><circle cx="1254" cy="204" r="2.1" fill="#fbe8fc"/><circle cx="1325" cy="256" r="2.0" fill="#fbe8fc"/><circle cx="1279" cy="199" r="1.1" fill="#fbe8fc"/><circle cx="1326" cy="172" r="1.7" fill="#fbe8fc"/><circle cx="1291" cy="228" r="1.8" fill="#fbe8fc"/><circle cx="1244" cy="170" r="1.3" fill="#fbe8fc"/><path d="M1382 310L1385 144L1388 310Z" fill="#602650"/><path d="M1385 115Q1384 129 1380 136Q1385 127 1388 142Q1386 129 1385 115Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 123Q1383 137 1376 150Q1385 135 1392 144Q1387 137 1385 123Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 132Q1382 146 1380 156Q1385 144 1392 153Q1388 146 1385 132Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 140Q1381 154 1375 162Q1385 152 1392 160Q1389 154 1385 140Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 148Q1380 162 1371 171Q1385 160 1398 173Q1390 162 1385 148Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 157Q1379 171 1367 177Q1385 169 1403 180Q1391 171 1385 157Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 165Q1378 179 1365 186Q1385 177 1404 188Q1392 179 1385 165Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 173Q1377 187 1364 200Q1385 185 1401 197Q1393 187 1385 173Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 182Q1376 196 1364 205Q1385 194 1408 201Q1394 196 1385 182Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 190Q1375 204 1364 209Q1385 202 1409 212Q1395 204 1385 190Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 198Q1374 212 1360 223Q1385 210 1415 222Q1396 212 1385 198Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 207Q1373 221 1359 228Q1385 219 1414 230Q1397 221 1385 207Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 215Q1372 229 1351 235Q1385 227 1419 237Q1398 229 1385 215Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 223Q1371 237 1353 248Q1385 235 1416 243Q1399 237 1385 223Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 232Q1370 246 1345 253Q1385 244 1420 256Q1400 246 1385 232Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 240Q1369 254 1343 262Q1385 252 1424 267Q1401 254 1385 240Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 248Q1368 262 1342 268Q1385 260 1431 275Q1402 262 1385 248Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 257Q1367 271 1336 282Q1385 269 1431 283Q1403 271 1385 257Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 265Q1366 279 1339 289Q1385 277 1435 284Q1404 279 1385 265Z" fill="#cc66bb" opacity="0.95"/><path d="M1385 273Q1365 287 1332 293Q1385 285 1431 294Q1405 287 1385 273Z" fill="#cc66bb" opacity="0.95"/><circle cx="1351" cy="289" r="1.5" fill="#fbe8fc"/><circle cx="1360" cy="295" r="2.3" fill="#fbe8fc"/><circle cx="1416" cy="209" r="1.1" fill="#fbe8fc"/><circle cx="1392" cy="206" r="1.6" fill="#fbe8fc"/><circle cx="1386" cy="211" r="2.3" fill="#fbe8fc"/><circle cx="1391" cy="273" r="2.0" fill="#fbe8fc"/><circle cx="1403" cy="272" r="1.6" fill="#fbe8fc"/><circle cx="1399" cy="278" r="1.5" fill="#fbe8fc"/><circle cx="1389" cy="263" r="2.2" fill="#fbe8fc"/><circle cx="1370" cy="252" r="2.1" fill="#fbe8fc"/><circle cx="1350" cy="267" r="1.3" fill="#fbe8fc"/><circle cx="1388" cy="202" r="1.6" fill="#fbe8fc"/><circle cx="1416" cy="284" r="2.3" fill="#fbe8fc"/><circle cx="1372" cy="268" r="1.4" fill="#fbe8fc"/><circle cx="1413" cy="279" r="1.1" fill="#fbe8fc"/><circle cx="1350" cy="245" r="1.8" fill="#fbe8fc"/><circle cx="1374" cy="234" r="1.7" fill="#fbe8fc"/><circle cx="1410" cy="265" r="2.1" fill="#fbe8fc"/><circle cx="1387" cy="200" r="1.9" fill="#fbe8fc"/><circle cx="1417" cy="258" r="1.9" fill="#fbe8fc"/><circle cx="1358" cy="280" r="1.9" fill="#fbe8fc"/><circle cx="1368" cy="215" r="1.1" fill="#fbe8fc"/><circle cx="1411" cy="207" r="2.4" fill="#fbe8fc"/><circle cx="1368" cy="237" r="1.9" fill="#fbe8fc"/><circle cx="1400" cy="259" r="1.1" fill="#fbe8fc"/><circle cx="1378" cy="245" r="1.2" fill="#fbe8fc"/><circle cx="1377" cy="200" r="1.2" fill="#fbe8fc"/><circle cx="1411" cy="272" r="1.9" fill="#fbe8fc"/><circle cx="1356" cy="214" r="2.0" fill="#fbe8fc"/><circle cx="1369" cy="265" r="1.5" fill="#fbe8fc"/><path d="M0 292Q240 262 500 292T980 288T1440 280V330H0Z" fill="#e0b6e4"/><path d="M0 312Q360 290 720 312T1440 306V330H0Z" fill="#a35491" opacity=".45"/></svg>
+    <h1>Your worth was never<br><em>a number.</em></h1>
+    <p>Your body has carried you through every season of your life. We invite you to understand it with care, knowledge and respect.</p>
+    <a class="btn" href="#analyse">Begin with kindness</a>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <div class="hero-badge">Beyond BMI · Understand Your Body Better.</div>
-        <h1>Your worth was never <em>a number.</em></h1>
-        <p class="hero-subtitle">Your body has carried you through every season of your life. We invite you to understand it with care, knowledge and respect.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#analyse">Begin with kindness</a>
-          <a class="btn btn-secondary" href="#insights">Our belief</a>
-        </div>
+  <main id="analyse" class="grid">
+    <form class="card" id="form" novalidate>
+      <h2>Tell us about yourself</h2>
+      <div class="backend-status" id="backendStatus">Connecting to C++ API...</div>
+      <div class="seg" id="sex">
+        <button type="button" class="on" data-v="f">Female</button>
+        <button type="button" data-v="m">Male</button>
       </div>
-    </section>
-
-    <!-- Calculator & Results Dashboard -->
-    <section class="section" id="analyse">
-      <div class="wrap">
-        <div class="section-header">
-          <span class="eyebrow">Your reflection</span>
-          <h2>Body Calculator &amp; Health Dashboard</h2>
-          <p>Enter your measurements below. All calculations are processed by our C++ Object-Oriented backend.</p>
-        </div>
-
-        <div class="workspace-grid">
-          <!-- Input Form Card -->
-          <form class="card form-card" id="form" novalidate>
-            <div class="card-head">
-              <h3>Tell us about yourself</h3>
-              <span class="backend-pill" id="backendStatus" title="C++ Backend Connection Status">Connecting to C++ API...</span>
-            </div>
-
-            <div class="seg" id="sex" role="group" aria-label="Biological sex">
-              <button type="button" class="on" data-v="f">Female</button>
-              <button type="button" data-v="m">Male</button>
-            </div>
-
-            <div class="fields">
-              <label>
-                <span>Age (18+)</span>
-                <input id="age" type="number" min="18" max="100" value="28" required>
-              </label>
-              <label>
-                <span>Height (cm)</span>
-                <input id="height" type="number" min="120" max="230" step="0.1" value="165" required>
-              </label>
-              <label>
-                <span>Weight (kg)</span>
-                <input id="weight" type="number" min="30" max="300" step="0.1" value="62" required>
-              </label>
-              <label>
-                <span>Waist (cm)</span>
-                <input id="waist" type="number" min="40" max="200" step="0.1" value="74" required>
-              </label>
-              <label>
-                <span>Hip (cm)</span>
-                <input id="hip" type="number" min="50" max="200" step="0.1" value="96" required>
-              </label>
-              <label>
-                <span>Neck (cm)</span>
-                <input id="neck" type="number" min="20" max="70" step="0.1" value="32" required>
-              </label>
-              <label class="full">
-                <span>Activity level</span>
-                <select id="act">
-                  <option value="1.2">Mostly sitting</option>
-                  <option value="1.375" selected>Lightly active</option>
-                  <option value="1.55">Moderately active</option>
-                  <option value="1.725">Very active</option>
-                </select>
-              </label>
-              <label class="full check">
-                <input id="asian" type="checkbox">
-                <span>Use lower BMI cut-offs for Asian backgrounds</span>
-              </label>
-            </div>
-
-            <div id="err" class="form-error" role="alert"></div>
-
-            <button class="btn btn-primary btn-full" id="submitBtn" type="submit">View my reflection</button>
-          </form>
-
-          <!-- Results Dashboard -->
-          <div class="dashboard" id="results" aria-live="polite">
-            <div class="dashboard-header">
-              <div>
-                <span class="eyebrow">Beyond BMI Dashboard</span>
-                <h3>My Results</h3>
-              </div>
-              <span class="cutoff-note" id="cutoffNote">Standard WHO cut-offs</span>
-            </div>
-
-            <!-- 9 Separate Result Cards -->
-            <div class="metrics-grid">
-              <article class="card metric-card highlight-card">
-                <div class="metric-label">Body Mass Index (BMI)</div>
-                <div class="metric-value" id="bmi">--</div>
-                <p class="metric-desc" id="bmiDesc">Enter measurements to calculate your BMI.</p>
-              </article>
-
-              <article class="card metric-card">
-                <div class="metric-label">BMI Category</div>
-                <div class="metric-badge" id="cat">--</div>
-                <p class="metric-desc" id="catDesc">General screening category based on height and weight.</p>
-              </article>
-
-              <article class="card metric-card">
-                <div class="metric-label">Healthy Weight Range</div>
-                <div class="metric-value sm" id="range">--</div>
-                <p class="metric-desc">Reference weight range for your height.</p>
-              </article>
-
-              <article class="card metric-card">
-                <div class="metric-label">Waist-to-Height Ratio</div>
-                <div class="metric-value sm" id="whtr">--</div>
-                <p class="metric-desc" id="whtrN">Indicates central fat distribution.</p>
-              </article>
-
-              <article class="card metric-card">
-                <div class="metric-label">Waist-to-Hip Ratio</div>
-                <div class="metric-value sm" id="whr">--</div>
-                <p class="metric-desc" id="whrN">Compares waist and hip proportions.</p>
-              </article>
-
-              <article class="card metric-card">
-                <div class="metric-label">Estimated Body Fat</div>
-                <div class="metric-value sm" id="fat">--</div>
-                <p class="metric-desc">Estimated using the US Navy method.</p>
-              </article>
-
-              <article class="card metric-card">
-                <div class="metric-label">Lean Body Mass</div>
-                <div class="metric-value sm" id="lean">--</div>
-                <p class="metric-desc">Estimated non-fat weight (muscle, bone, water).</p>
-              </article>
-
-              <article class="card metric-card">
-                <div class="metric-label">Resting Energy Use (BMR)</div>
-                <div class="metric-value sm" id="bmr">--</div>
-                <p class="metric-desc">kcal per day at complete rest.</p>
-              </article>
-
-              <article class="card metric-card">
-                <div class="metric-label">Daily Energy Needs (TDEE)</div>
-                <div class="metric-value sm" id="tdee">--</div>
-                <p class="metric-desc">Estimated total kcal per day with activity.</p>
-              </article>
-            </div>
-
-            <!-- Simple Visual Charts -->
-            <div class="charts-grid">
-              <article class="card chart-card">
-                <h4>BMI Scale Reference</h4>
-                <div class="bmi-scale">
-                  <div class="bmi-track">
-                    <span class="seg-under"></span>
-                    <span class="seg-healthy"></span>
-                    <span class="seg-over"></span>
-                    <span class="seg-obese"></span>
-                    <div class="bmi-marker" id="bmiMarker" title="Your BMI"></div>
-                  </div>
-                  <div class="bmi-ticks">
-                    <span>15</span>
-                    <span>18.5</span>
-                    <span id="tickOver">25</span>
-                    <span id="tickObese">30</span>
-                    <span>40</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="card chart-card">
-                <h4>Body Composition Estimate</h4>
-                <div class="comp-bar" aria-label="Body composition bar">
-                  <div class="comp-lean" id="compLeanBar" style="width: 75%"></div>
-                  <div class="comp-fat" id="compFatBar" style="width: 25%"></div>
-                </div>
-                <div class="comp-legend">
-                  <span><i class="dot dot-sage"></i>Lean Mass: <strong id="compLeanPct">--</strong></span>
-                  <span><i class="dot dot-teal"></i>Body Fat: <strong id="compFatPct">--</strong></span>
-                </div>
-              </article>
-
-              <article class="card chart-card">
-                <h4>Daily Energy Breakdown</h4>
-                <div class="energy-bars">
-                  <div class="energy-row">
-                    <span>Resting (BMR)</span>
-                    <div class="bar-bg"><div class="bar-fill sage" id="bmrBar" style="width: 70%"></div></div>
-                    <strong id="bmrBarVal">--</strong>
-                  </div>
-                  <div class="energy-row">
-                    <span>Daily (TDEE)</span>
-                    <div class="bar-bg"><div class="bar-fill teal" id="tdeeBar" style="width: 100%"></div></div>
-                    <strong id="tdeeBarVal">--</strong>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
+      <div class="fields">
+        <label>Age (18+)<input id="age" type="number" value="28"></label>
+        <label>Height (cm)<input id="height" type="number" value="165"></label>
+        <label>Weight (kg)<input id="weight" type="number" value="62"></label>
+        <label>Waist (cm)<input id="waist" type="number" value="74"></label>
+        <label>Hip (cm)<input id="hip" type="number" value="96"></label>
+        <label>Neck (cm)<input id="neck" type="number" value="32"></label>
+        <label class="full">Activity level
+          <select id="act">
+            <option value="1.2">Mostly sitting</option>
+            <option value="1.375" selected>Lightly active</option>
+            <option value="1.55">Moderately active</option>
+            <option value="1.725">Very active</option>
+          </select>
+        </label>
+        <label class="full check"><input id="asian" type="checkbox">Use lower BMI cut-offs for Asian backgrounds</label>
       </div>
-    </section>
+      <div id="err" role="alert"></div>
+      <button class="btn" id="submitBtn" style="width:100%">View my reflection</button>
+    </form>
 
-    <!-- Our Belief (Preserved Core Philosophy) -->
-    <section class="section section-tinted" id="belief">
-      <div class="wrap">
-        <div class="section-header">
-          <span class="eyebrow">Our belief</span>
-          <h2>Health Beyond a Single Number</h2>
+    <div id="results" aria-live="polite">
+      <div class="card hero-result">
+        <p class="eyebrow">Beyond BMI — Your body mass index</p>
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7cc3d8"/><stop offset=".5" stop-color="#cc66bb"/><stop offset="1" stop-color="#e0b6e4"/></linearGradient></defs>
+            <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,.1)"/>
+            <circle id="arc" cx="60" cy="60" r="54" pathLength="100"/>
+          </svg>
+          <div><span class="big" id="bmi">--</span><span class="pill" id="cat">--</span></div>
         </div>
-        <div class="three-grid">
-          <article class="card info-card">
-            <span class="step-num">01</span>
-            <h3>You are unique</h3>
-            <p>No two bodies tell the same story. We look at proportion as well as weight, to see yours more completely.</p>
-          </article>
-          <article class="card info-card">
-            <span class="step-num">02</span>
-            <h3>Strength has weight</h3>
-            <p>The body mass index cannot distinguish muscle from fat. Your strength deserves to be understood, not misjudged.</p>
-          </article>
-          <article class="card info-card">
-            <span class="step-num">03</span>
-            <h3>Grace takes time</h3>
-            <p>Lasting change is rarely sudden. Measure patiently, and honour every step of your journey.</p>
-          </article>
-        </div>
+        <p>Reference weight range for your height: <strong id="range">--</strong></p>
       </div>
-    </section>
-
-    <!-- Research Insights (Simple English) -->
-    <section class="section" id="insights">
-      <div class="wrap">
-        <div class="section-header">
-          <span class="eyebrow">Research Insights</span>
-          <h2>Simple Ideas Behind Your Measurements</h2>
-          <p>Clear, everyday explanations to help you understand what your numbers mean.</p>
-        </div>
-
-        <div class="insights-grid">
-          <article class="card insight-card">
-            <div class="insight-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
-              </svg>
-            </div>
-            <h3>Insight 1: BMI Does Not Tell Everything</h3>
-            <p>BMI uses height and weight to give a general idea of body size. However, it cannot tell how much of the body is muscle or fat. Two people with the same BMI can have very different body compositions.</p>
-          </article>
-
-          <article class="card insight-card">
-            <div class="insight-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              </svg>
-            </div>
-            <h3>Insight 2: Waist Measurements Matter</h3>
-            <p>Waist measurements help us understand how body fat is distributed. Looking at waist-to-height and waist-to-hip ratios provides additional information that BMI alone does not show.</p>
-          </article>
-
-          <article class="card insight-card">
-            <div class="insight-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </div>
-            <h3>Insight 3: Every Body Is Different</h3>
-            <p>Age, activity level, body structure, and background can all affect health. One single measurement cannot explain everything about a person.</p>
-          </article>
-
-          <article class="card insight-card">
-            <div class="insight-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-              </svg>
-            </div>
-            <h3>Insight 4: Healthy Habits Matter</h3>
-            <p>Physical activity, balanced food, regular sleep, and daily habits are important for overall health. Measurements are just tools to support healthy choices over time.</p>
-          </article>
-        </div>
+      <div class="tiles">
+        <div class="tile"><span>Waist to height</span><b id="whtr">--</b><small id="whtrN"></small></div>
+        <div class="tile"><span>Waist to hip</span><b id="whr">--</b><small id="whrN"></small></div>
+        <div class="tile"><span>Body fat (estimate)</span><b id="fat">--</b><small>US Navy method</small></div>
+        <div class="tile"><span>Resting energy</span><b id="bmr">--</b><small>kcal per day</small></div>
+        <div class="tile"><span>Daily energy use</span><b id="tdee">--</b><small>kcal per day</small></div>
+        <div class="tile"><span>Lean mass</span><b id="lean">--</b><small>estimate</small></div>
       </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section section-tinted" id="about">
-      <div class="wrap">
-        <div class="about-grid">
-          <article class="card about-card">
-            <span class="eyebrow">About Us</span>
-            <h2>About Beyond BMI</h2>
-            <p>Beyond BMI is a body analytics website created to help people understand their body measurements in a simple way.</p>
-            <p>The website calculates BMI and provides other measurements, including waist-to-height ratio, waist-to-hip ratio, estimated body fat, resting energy use and daily energy needs.</p>
-            <p>Our goal is to show that health is more than just one number. We want to help people understand their measurements and learn more about their bodies.</p>
-            <p class="about-note">These results are estimates for general information and are not a medical diagnosis.</p>
-          </article>
-
-          <article class="card why-card">
-            <span class="eyebrow">Platform Highlights</span>
-            <h3>Why Beyond BMI?</h3>
-            <ul class="why-list">
-              <li>Easy-to-understand results.</li>
-              <li>More than just BMI.</li>
-              <li>Multiple body measurements.</li>
-              <li>Simple health information.</li>
-              <li>A user-friendly experience.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <strong>Beyond BMI</strong> — Understand Your Body Better.
-      </div>
-      <p>These figures are screening estimates for adults and do not constitute a diagnosis. They do not apply during pregnancy. Please consult a qualified doctor regarding your health.</p>
+  <section id="learn">
+    <div class="sec-title">
+      <p class="eyebrow">Our belief</p>
+      <h2>Beyond BMI</h2>
     </div>
-  </footer>
+    <div class="three">
+      <div class="card"><i>01</i><h3>You are unique</h3><p>No two bodies tell the same story. We look at proportion as well as weight, to see yours more completely.</p></div>
+      <div class="card"><i>02</i><h3>Strength has weight</h3><p>The body mass index cannot distinguish muscle from fat. Your strength deserves to be understood, not misjudged.</p></div>
+      <div class="card"><i>03</i><h3>Grace takes time</h3><p>Lasting change is rarely sudden. Measure patiently, and honour every step of your journey.</p></div>
+    </div>
+  </section>
 
-  <script src="app.js"></script>
+  <section id="insights">
+    <div class="sec-title">
+      <p class="eyebrow">Research Insights</p>
+      <h2>Understand Your Body Better.</h2>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Insight 1: BMI Does Not Tell Everything</h3>
+        <p>BMI uses height and weight to give a general idea of body size. However, it cannot tell how much of the body is muscle or fat.</p>
+      </div>
+      <div class="card">
+        <h3>Insight 2: Waist Measurements Matter</h3>
+        <p>Waist measurements help us understand how body fat is distributed. They can provide additional information that BMI alone does not show.</p>
+      </div>
+      <div class="card">
+        <h3>Insight 3: Every Body Is Different</h3>
+        <p>Age, activity, body structure and other factors can affect health. One measurement cannot explain everything about a person.</p>
+      </div>
+      <div class="card">
+        <h3>Insight 4: Healthy Habits Matter</h3>
+        <p>Physical activity, balanced food, sleep and daily habits are important for overall health.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-title">
+      <p class="eyebrow">About Us</p>
+      <h2>About Beyond BMI</h2>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>About Beyond BMI</h3>
+        <p>Beyond BMI is a body analytics website created to help people understand their body measurements in a simple way.</p>
+        <p>The website calculates BMI and provides other measurements, including waist-to-height ratio, waist-to-hip ratio, estimated body fat, resting energy use and daily energy needs.</p>
+        <p>Our goal is to show that health is more than just one number. We want to help people understand their measurements and learn more about their bodies.</p>
+        <p>These results are estimates for general information and are not a medical diagnosis.</p>
+      </div>
+      <div class="card">
+        <h3>Why Beyond BMI?</h3>
+        <ul class="why-list">
+          <li>Easy-to-understand results.</li>
+          <li>More than just BMI.</li>
+          <li>Multiple body measurements.</li>
+          <li>Simple health information.</li>
+          <li>A user-friendly experience.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Beyond BMI</strong> — Understand Your Body Better.</p>
+    <p>These figures are screening estimates for adults and do not constitute a diagnosis. They do not apply during pregnancy. Please consult a qualified doctor regarding your health.</p>
+  </footer>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
